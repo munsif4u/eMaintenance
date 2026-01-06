@@ -3,27 +3,28 @@ eMaintenance is an Android-based facility maintenance management application des
 
 # 📌 Project Overview
 
-eMaintenance provides a centralized platform where:
-- Users can raise maintenance complaints
-- Technical staff can attend and update assigned tasks
-- Admins can monitor operations, manage assets, sites, and teams
+  eMaintenance provides a centralized platform where:
+  - Users can raise maintenance complaints
+  - Technical staff can attend and update assigned tasks
+  - Admins can monitor operations, manage assets, sites, and teams
+
 The system is ideal for residential, commercial, and industrial facilities.
 
 # 👥 User Roles
 
-# 🔑 Admin
-- Create and manage sites, teams, and assets
-- Assign and monitor complaints and work orders
-- Track maintenance performance and status updates
+  # 🔑 Admin
+  - Create and manage sites, teams, and assets
+  - Assign and monitor complaints and work orders
+  - Track maintenance performance and status updates
 
-# 👤 User
-- Create maintenance complaints (tickets)
-- Track complaint progress and updates
-
-# 🧑‍🔧 Technical Staff
-- View assigned complaints
-- Attend tasks based on specialization (HVAC, Electrical, Plumbing, etc.)
-- Update job status and remarks
+  # 👤 User
+  - Create maintenance complaints (tickets)
+  - Track complaint progress and updates
+  
+  # 🧑‍🔧 Technical Staff
+  - View assigned complaints
+  - Attend tasks based on specialization (HVAC, Electrical, Plumbing, etc.)
+  - Update job status and remarks
 
 # 🚀 Key Features
 - Role-based authentication and access
