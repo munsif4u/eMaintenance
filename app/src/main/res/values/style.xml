@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="CustomPaddingStyle">
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+    <style name="FilterButtonStyle" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_height">48dp</item>
+        <item name="strokeColor">@color/textHint</item>
+        <item name="android:textColor">@color/textSecondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="cornerRadius">8dp</item>
+        <item name="android:fontFamily">@font/roboto_condensed_medium</item>
+    </style>
+
+    <style name="FilterTextInputStyle" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/textHint</item>
+        <item name="hintTextColor">@color/textHint</item>
+        <item name="android:textColorHint">@color/textHint</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+
+    <dimen name="text_title_large">20sp</dimen>
+    <dimen name="text_title_medium">18sp</dimen>
+    <dimen name="text_body_large">16sp</dimen>
+    <dimen name="text_body_medium">14sp</dimen>
+    <dimen name="text_body_small">12sp</dimen>
+
+
+
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Primary Brand Colors ===== -->
+    <color name="colorPrimary">#1E88E5</color>        <!-- Blue -->
+    <color name="colorPrimaryDark">#0A2E5C</color>    <!-- Dark Blue -->
+    <color name="colorPrimaryLight">#E3F2FD</color>   <!-- Light Blue -->
+
+    <!-- ===== Secondary Colors ===== -->
+    <color name="colorSecondary">#607D8B</color>      <!-- Steel Gray -->
+    <color name="colorSecondaryLight">#CFD8DC</color>
+
+    <!-- ===== Accent Colors ===== -->
+    <color name="colorAccent">#FB8C00</color>         <!-- Orange -->
+    <color name="colorAccentGreen">#2E7D32</color>    <!-- Success -->
+    <color name="colorAccentRed">#D32F2F</color>      <!-- Critical -->
+
+    <!-- ===== Background Colors ===== -->
+    <color name="backgroundMain">#F5F7FA</color>
+    <color name="backgroundCard">#FFFFFF</color>
+    <color name="backgroundDivider">#E0E0E0</color>
+
+    <!-- ===== Text Colors ===== -->
+    <color name="textTitle">#263238</color>
+    <color name="textPrimary">#37474F</color>
+    <color name="textSecondary">#546E7A</color>
+    <color name="textHint">#9E9E9E</color>
+    <color name="textOnPrimary">#FFFFFF</color>
+
+    <!-- ===== Ticket / Work Order Status ===== -->
+    <color name="open">#1976D2</color>         <!-- Open -->
+    <color name="in_progress">#FB8C00</color>  <!-- In Progress -->
+    <color name="closed">#FBC02D</color>      <!-- Closed -->
+    <color name="completed">#2E7D32</color>   <!-- Completed -->
+    <color name="overdue">#D32F2F</color>     <!-- Overdue -->
+
+    <!-- ===== Icon Colors ===== -->
+    <color name="iconPrimary">#1E88E5</color>
+    <color name="iconSecondary">#607D8B</color>
+    <color name="iconDisabled">#B0BEC5</color>
+
+    <!-- ===== Button Colors ===== -->
+    <color name="buttonPrimary">#1E88E5</color>
+    <color name="buttonPrimaryDisabled">#90CAF9</color>
+    <color name="buttonDanger">#D32F2F</color>
+
+
+</resources>

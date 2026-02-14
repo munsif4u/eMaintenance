@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <!-- Filter Container with shadow -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="@color/backgroundCard"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+
+            <!-- Daily Filter -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/filter_daily"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="@color/colorPrimary"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="DAILY"
+                    android:textColor="@color/textOnPrimary"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:gravity="center"
+                    android:letterSpacing="0.02"
+                    android:padding="6dp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Weekly Filter -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/filter_weekly"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="@color/backgroundMain"
+                app:cardCornerRadius="20dp"
+                app:strokeColor="@color/backgroundDivider"
+                app:strokeWidth="1dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="WEEKLY"
+                    android:textColor="@color/textSecondary"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:gravity="center"
+                    android:letterSpacing="0.02"
+                    android:padding="6dp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Monthly Filter -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/filter_monthly"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="@color/backgroundMain"
+                app:cardCornerRadius="20dp"
+                app:strokeColor="@color/backgroundDivider"
+                app:strokeWidth="1dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="MONTHLY"
+                    android:textColor="@color/textSecondary"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:gravity="center"
+                    android:letterSpacing="0.02"
+                    android:padding="6dp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Yearly Filter -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/filter_yearly"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="12dp"
+                android:backgroundTint="@color/backgroundMain"
+                app:cardCornerRadius="20dp"
+                app:strokeColor="@color/backgroundDivider"
+                app:strokeWidth="1dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="YEARLY"
+                    android:textColor="@color/textSecondary"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:gravity="center"
+                    android:letterSpacing="0.02"
+                    android:padding="6dp" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Filter Button with Icon -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/filter_custom"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:backgroundTint="@color/colorPrimaryLight"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="2dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/filter_icon"
+                        android:tint="@color/colorPrimary"
+                        android:scaleType="fitCenter" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardBackgroundColor="@color/backgroundCard"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical">
+
+        <!-- Profile Image -->
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/memberProfileImage"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:src="@drawable/profile"
+            app:civ_border_color="@color/backgroundDivider"
+            app:civ_border_width="1dp" />
+
+        <!-- Member Info -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/memberName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Munsif Khan"
+                android:textColor="@color/textTitle"
+                android:textSize="@dimen/text_title_medium"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto_condensed_medium" />
+
+            <TextView
+                android:id="@+id/memberRole"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Technician • Active"
+                android:textColor="@color/textHint"
+                android:textSize="@dimen/text_body_medium"
+                android:fontFamily="@font/roboto_condensed_medium" />
+
+            <TextView
+                android:id="@+id/memberEmail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="munsif@example.com"
+                android:textColor="@color/textHint"
+                android:textSize="@dimen/text_body_small"
+                android:fontFamily="@font/roboto_condensed_medium" />
+        </LinearLayout>
+
+        <!-- Status Indicator -->
+        <View
+            android:id="@+id/statusIndicator"
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/circle_background"
+            app:backgroundTint="@color/iconPrimary" />
+
+        <!-- More Options -->
+        <ImageView
+            android:id="@+id/moreOptions"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/down_arrow_icon"
+            app:tint="@color/iconPrimary" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

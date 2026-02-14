@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backgroundCard"
+    tools:context=".ui.tickets.TicketFragment">
+
+    <!-- Header Section -->
+    <RelativeLayout
+        android:id="@+id/header_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/back_button"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@drawable/back_arrow"
+            android:tint="@color/iconPrimary" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/roboto_condensed_medium"
+            android:text="Create Ticket"
+            android:textColor="@color/textTitle"
+            android:textSize="@dimen/text_title_large"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:id="@+id/home_wo_scrollview"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@drawable/home_wo_details_shap"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/button_container"
+        app:layout_constraintTop_toBottomOf="@id/header_section">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Category Section -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/wo_category_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:paddingTop="16dp"
+                android:text="@string/wo_category"
+                android:textColor="@color/textTitle"
+                android:textSize="@dimen/text_body_large"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/wo_category"
+                style="@style/CustomPaddingStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/text_background"
+                android:clickable="true"
+                android:drawableEnd="@drawable/expand_icon"
+                android:drawablePadding="12dp"
+                android:focusable="true"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:text="HVAC"
+                android:textColor="@color/textSecondary"
+                android:textSize="@dimen/text_title_medium"
+                android:textStyle="bold" />
+
+            <!-- Description Section -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/wo_description_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:text="@string/wo_description"
+                android:textColor="@color/textTitle"
+                android:textSize="@dimen/text_body_large"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:boxStrokeWidth="0dp"
+                app:boxStrokeWidthFocused="0dp"
+                app:hintEnabled="false">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/wo_description"
+                    style="@style/CustomPaddingStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="140dp"
+                    android:background="@drawable/text_background"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:gravity="top|start"
+                    android:hint="Write your description here....."
+                    android:inputType="textMultiLine"
+                    android:maxLines="6"
+                    android:scrollbars="vertical"
+                    android:textColor="@color/textPrimary"
+                    android:textColorHint="@color/textHint"
+                    android:textSize="@dimen/text_body_large" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Time and Date Section -->
+            <LinearLayout
+                android:id="@+id/time_date_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- Time Section -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:letterSpacing="0.02"
+                        android:text="Choose Time"
+                        android:textColor="@color/textTitle"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/wo_time"
+                        style="@style/CustomPaddingStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/text_background"
+                        android:clickable="true"
+                        android:drawableEnd="@drawable/clock_icon"
+                        android:drawablePadding="8dp"
+                        android:focusable="false"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:inputType="none"
+                        android:text="12:00 PM"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="@dimen/text_body_large"
+                        android:textStyle="bold"
+                        app:drawableTint="@color/iconPrimary" />
+                </LinearLayout>
+
+                <!-- Date Section -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:letterSpacing="0.02"
+                        android:text="Choose Date"
+                        android:textColor="@color/textTitle"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/wo_date"
+                        style="@style/CustomPaddingStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/text_background"
+                        android:clickable="true"
+                        android:drawableEnd="@drawable/calendar_icon"
+                        android:drawablePadding="8dp"
+                        android:focusable="false"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:inputType="none"
+                        android:text="02-Jan-2025"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="@dimen/text_body_large"
+                        android:textStyle="bold"
+                        app:drawableTint="@color/iconPrimary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Priority Section -->
+            <LinearLayout
+                android:id="@+id/priority_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/priority_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:letterSpacing="0.02"
+                    android:text="Priority"
+                    android:textColor="@color/textTitle"
+                    android:textSize="@dimen/text_body_medium"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <!-- Low Priority -->
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/low_priority"
+                        style="@style/CustomPaddingStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/text_background"
+                        android:clickable="true"
+                        android:drawableStart="@drawable/low_priority_icon"
+                        android:focusable="true"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:gravity="center"
+                        android:text="Low"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="@dimen/text_body_large"
+                        android:textStyle="bold" />
+
+                    <!-- Medium Priority -->
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/medium_priority"
+                        style="@style/CustomPaddingStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/text_background"
+                        android:clickable="true"
+                        android:drawableStart="@drawable/medium_priority_icon"
+                        android:focusable="true"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:gravity="center"
+                        android:text="Medium"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="@dimen/text_body_large"
+                        android:textStyle="bold" />
+
+                    <!-- High Priority -->
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/high_priority"
+                        style="@style/CustomPaddingStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/text_background"
+                        android:clickable="true"
+                        android:drawableStart="@drawable/high_priority_icon"
+                        android:focusable="true"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:gravity="center"
+                        android:text="High"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="@dimen/text_body_large"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Attachments Section -->
+            <LinearLayout
+                android:id="@+id/image_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/attachment_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:text="Add Attachments"
+                    android:textColor="@color/textPrimary"
+                    android:textSize="@dimen/text_body_medium"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:cardBackgroundColor="@color/backgroundCard"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1.5dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/add_image"
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:src="@drawable/add_photo"
+                            android:tint="@color/backgroundDivider" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:gravity="center"
+                            android:text="Tap to add photos"
+                            android:textColor="@color/textHint"
+                            android:textSize="@dimen/text_body_medium" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+
+    </ScrollView>
+
+    <!-- Button Container -->
+    <LinearLayout
+        android:id="@+id/button_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/backgroundMain"
+        android:elevation="8dp"
+        android:orientation="vertical"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/home_wo_scrollview">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/create_button"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_gravity="center"
+            android:backgroundTint="@color/buttonPrimary"
+            android:fontFamily="@font/roboto_condensed_medium"
+            android:text="Create Ticket"
+            android:textAllCaps="false"
+            android:textColor="@color/textOnPrimary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
+    </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

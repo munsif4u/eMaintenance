@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">eMaintenance</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="title_activity_main">Main_Activity</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="home">Home</string>
+    <string name="stats">Stats</string>
+    <string name="ticket">Ticket</string>
+    <string name="plan">PlanWO</string>
+    <string name="profile">Profile</string>
+
+    <string name="wo_priority">Priority</string>
+    <string name="wo_status">Status</string>
+    <string name="wo_category">Category</string>
+    <string name="wo_description">Description</string>
+    <string name="wo_date">Date</string>
+    <string name="wo_time">Time</string>
+    <string name="description">High Cooling Issue in the office</string>
+    <string name="name">Munsif Khan</string>
+    <string name="department">Admin</string>
+    <string name="floor">1st Floor</string>
+    <string name="status">Close</string>
+    <string name="category">HVAC</string>
+    <string name="priority">Medium</string>
+    <string name="time">02:00 PM</string>
+    <string name="work_order_details">Ticket Details</string>
+    <string name="roles_permissions"><![CDATA[Roles & Permissions]]></string>
+    <string name="reporting_analytics"><![CDATA[Reporting & Analytics]]></string>
+    <string name="location_status"><![CDATA[Location & Status]]></string>
+</resources>

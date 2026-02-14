@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/home_wo_details"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backgroundMain"
+    tools:context=".ui.home.HomeWODetailsActivity">
+
+    <ScrollView
+        android:id="@+id/home_wo_scrollview"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:padding="16dp"
+        app:layout_constraintBottom_toTopOf="@id/button_container"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/home_wo_details_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:gravity="center"
+                android:layout_marginTop="8dp"
+                android:text="@string/work_order_details"
+                android:textColor="@color/textTitle"
+                android:textSize="@dimen/text_title_large"
+                android:textStyle="bold" />
+
+            <!-- Main Details Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/backgroundCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Category -->
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Category"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/wo_category"
+                        style="@style/CustomPaddingStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/text_background"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="HVAC"
+                        android:textColor="@color/textSecondary"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textStyle="bold" />
+
+                    <!-- Description -->
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Description"
+                        android:textColor="@color/textTitle"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/wo_description"
+                        style="@style/CustomPaddingStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/text_background"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:minHeight="120dp"
+                        android:text="@string/description"
+                        android:textColor="@color/textHint"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textStyle="bold" />
+
+                    <!-- Time & Date Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="Time"
+                                android:textColor="@color/textPrimary"
+                                android:textSize="@dimen/text_body_large" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/wo_time"
+                                style="@style/CustomPaddingStyle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/text_background"
+                                android:drawableEnd="@drawable/clock_icon"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="12:00 PM"
+                                android:textColor="@color/textSecondary"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                app:drawableTint="@color/iconPrimary" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="Date"
+                                android:textColor="@color/textPrimary"
+                                android:textSize="@dimen/text_body_large" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/wo_date"
+                                style="@style/CustomPaddingStyle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/text_background"
+                                android:drawableEnd="@drawable/calendar_icon"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="02-Jan-2025"
+                                android:textColor="@color/textSecondary"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                app:drawableTint="@color/iconPrimary" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Priority -->
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Priority"
+                        android:textColor="@color/textTitle"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/low_priority"
+                            style="@style/CustomPaddingStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/text_background"
+                            android:drawableStart="@drawable/low_priority_icon"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:gravity="center"
+                            android:text="Low"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="@dimen/text_body_medium"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/medium_priority"
+                            style="@style/CustomPaddingStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/text_background"
+                            android:drawableStart="@drawable/medium_priority_icon"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:gravity="center"
+                            android:text="Medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="@dimen/text_body_medium"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/high_priority"
+                            style="@style/CustomPaddingStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/text_background"
+                            android:drawableStart="@drawable/high_priority_icon"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:gravity="center"
+                            android:text="High"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="@dimen/text_body_medium"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Location Details Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/backgroundCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Complain By -->
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Complain By"
+                        android:textColor="@color/textTitle"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/user"
+                        style="@style/CustomPaddingStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/text_background"
+                        android:drawableStart="@drawable/user_icon"
+                        android:drawablePadding="8dp"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Munsif Khan"
+                        android:textColor="@color/textSecondary"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textStyle="bold"
+                        app:drawableTint="@color/iconPrimary" />
+
+                    <!-- Department -->
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Department"
+                        android:textColor="@color/textTitle"
+                        android:textSize="@dimen/text_body_large" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/department_name"
+                        style="@style/CustomPaddingStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/text_background"
+                        android:drawableStart="@drawable/department_icon"
+                        android:drawablePadding="8dp"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Admin"
+                        android:textColor="@color/textSecondary"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        app:drawableTint="@color/iconPrimary" />
+
+                    <!-- Floor & Site Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="Floor"
+                                android:textColor="@color/textTitle"
+                                android:textSize="@dimen/text_body_large" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/floor_name"
+                                style="@style/CustomPaddingStyle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/text_background"
+                                android:drawableStart="@drawable/floor_icon"
+                                android:drawablePadding="8dp"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="1st Floor"
+                                android:textColor="@color/textSecondary"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                app:drawableTint="@color/iconPrimary" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="Site"
+                                android:textColor="@color/textTitle"
+                                android:textSize="@dimen/text_body_large" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/site_name"
+                                style="@style/CustomPaddingStyle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:background="@drawable/text_background"
+                                android:drawableStart="@drawable/floor_icon"
+                                android:drawablePadding="8dp"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="Summit Tower"
+                                android:textColor="@color/textSecondary"
+                                android:textSize="@dimen/text_body_medium"
+                                android:textStyle="bold"
+                                app:drawableTint="@color/iconPrimary" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Attachments Section -->
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:text="Attachments"
+                android:textColor="@color/textTitle"
+                android:textSize="@dimen/text_body_large"
+                android:textStyle="bold" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_marginEnd="12dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp">
+
+                        <ImageView
+                            android:id="@+id/attachment_1"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/kashif" />
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:layout_marginEnd="12dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp">
+
+                        <ImageView
+                            android:id="@+id/attachment_2"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/kashif" />
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        app:cardCornerRadius="12dp"
+                        app:cardElevation="2dp">
+
+                        <ImageView
+                            android:id="@+id/attachment_3"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/kashif" />
+                    </androidx.cardview.widget.CardView>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Comments Section -->
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:text="Comments"
+                android:textColor="@color/textTitle"
+                android:textSize="@dimen/text_body_large"
+                android:textStyle="bold" />
+
+            <!-- Comment 1 -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/backgroundCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/profile"
+                            app:civ_border_color="@color/backgroundDivider"
+                            app:civ_border_width="1dp" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:orientation="vertical">
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/comment_by_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="Munsif Khan"
+                                android:textColor="@color/textTitle"
+                                android:textSize="@dimen/text_body_large"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.textview.MaterialTextView
+                                android:id="@+id/comment_time_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:text="2 hours ago"
+                                android:textColor="@color/textSecondary"
+                                android:textSize="@dimen/text_body_small" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/comment_body_1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="The HVAC system has been inspected. Found some minor issues with the air filter. Will replace it tomorrow."
+                        android:textColor="@color/textPrimary"
+                        android:textSize="@dimen/text_body_medium" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+
+
+            <!-- Add Comment Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_add_comment"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:padding="12dp"
+                android:text="Add Comment"
+                android:textAllCaps="false"
+                android:textColor="@color/buttonPrimary"
+                android:textSize="@dimen/text_body_medium"
+                app:cornerRadius="32dp"
+                app:icon="@drawable/add_icon"
+                app:iconTint="@color/iconPrimary"
+                app:strokeColor="@color/backgroundDivider"
+                app:strokeWidth="1dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/button_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="4dp"
+        android:background="@color/backgroundMain"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:weightSum="2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/home_wo_scrollview">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_attend"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:background="@color/backgroundCard"
+            android:backgroundTint="@color/buttonPrimary"
+            android:fontFamily="@font/roboto_condensed_medium"
+            android:padding="8dp"
+            android:text="Attend"
+            android:gravity="center"
+            android:textAllCaps="false"
+            android:textColor="@color/textOnPrimary"
+            android:textSize="@dimen/text_body_large"
+             />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_assign"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@color/backgroundCard"
+            android:backgroundTint="@color/buttonPrimary"
+            android:fontFamily="@font/roboto_condensed_medium"
+            android:padding="8dp"
+            android:text="Assign To"
+            android:gravity="center"
+            android:textAllCaps="false"
+            android:textColor="@color/textOnPrimary"
+            android:textSize="@dimen/text_body_large" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

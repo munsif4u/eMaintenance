@@ -1,0 +1,5 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="TextBodyMedium">
+        <item name="android:textSize">@dimen/text_body_medium</item>
+    </style>
+</resources>

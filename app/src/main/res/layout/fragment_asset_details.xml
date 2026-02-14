@@ -1,0 +1,881 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    tools:context=".ui.operations.AssetDetailsFragment"
+    android:background="@color/backgroundMain"
+    android:id="@+id/asset_details">
+
+    <!-- Top Bar -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/backgroundMain"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/backButton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="16dp"
+                android:src="@drawable/back_arrow"
+                app:tint="@color/iconPrimary" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Asset Details"
+                android:textColor="@color/textTitle"
+                android:textSize="@dimen/text_title_large"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto_condensed_medium" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Basic Info Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/backgroundCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Card Header -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Basic Info"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:textSize="@dimen/text_body_large"
+                    android:textStyle="bold"
+                    android:textColor="@color/textTitle"
+                    android:background="@color/backgroundMain"
+                    android:padding="8dp"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Asset ID -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Asset Name"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="SBT-FAS-002"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Asset Description -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Asset ID"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Fire alarm system"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Asset Type -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Asset Type"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="FACP"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+
+
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Calendar -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Manufacturer"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Morning Shift"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Asset Health -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Model Number"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="2- Good"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Comments -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Serial Number"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="0017"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Status Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/backgroundCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Card Header -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Asset Status"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:textSize="@dimen/text_body_large"
+                    android:textStyle="bold"
+                    android:textColor="@color/textTitle"
+                    android:background="@color/backgroundMain"
+                    android:padding="8dp"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Status -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Status *"
+                        android:textColor="@color/textTitle"
+                        android:textSize="14sp"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:layout_marginBottom="8dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <!-- Active Status -->
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/activeStatusCard"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            app:cardBackgroundColor="#E8F5E9"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:padding="12dp">
+
+                                <View
+                                    android:layout_width="8dp"
+                                    android:layout_height="8dp"
+                                    android:layout_marginEnd="8dp"
+                                    android:background="@drawable/circle_background"
+                                    app:backgroundTint="#4CAF50" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Active"
+                                    android:textColor="#4CAF50"
+                                    android:textSize="@dimen/text_body_medium"
+                                    android:fontFamily="@font/roboto_condensed_medium" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- Inactive Status -->
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/inactiveStatusCard"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            app:cardBackgroundColor="#F5F5F5"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center"
+                                android:padding="12dp">
+
+                                <View
+                                    android:layout_width="8dp"
+                                    android:layout_height="8dp"
+                                    android:layout_marginEnd="8dp"
+                                    android:background="@drawable/circle_background"
+                                    app:backgroundTint="#9E9E9E" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Inactive"
+                                    android:textColor="#9E9E9E"
+                                    android:textSize="@dimen/text_body_medium"
+                                    android:fontFamily="@font/roboto_condensed_medium" />
+                            </LinearLayout>
+                        </androidx.cardview.widget.CardView>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Asset ID -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Asset Health"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Good"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Asset Description -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Purchase Date"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Fire alarm system"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Asset Type -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Warranty Expire Date"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="FACP"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+
+
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Location Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/backgroundCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Card Header -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Location"
+                    android:textSize="@dimen/text_title_medium"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:textColor="@color/textTitle"
+                    android:background="@color/backgroundMain"
+                    android:padding="8dp"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Site (Plant Location) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Site (Plant Location)"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Summit Tower KHI"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Building -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Building"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Summit Tower"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Floor Level -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Floor Level"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Branch"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Department -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Department"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Admin"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Room Space -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Room Space"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="G.Floor"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/backgroundDivider" />
+
+                <!-- Line Number -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="Line Number"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="34"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                        android:textAlignment="textEnd" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Name plate info Card -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/backgroundCard">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Card Header -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Additional Information"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:textSize="@dimen/text_title_medium"
+                    android:textStyle="bold"
+                    android:textColor="@color/textTitle"
+                    android:background="@color/backgroundMain"
+                    android:padding="8dp"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Manufacturer -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Asset Description"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textPrimary" />
+
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Esser"
+                        android:textColorHint="@color/textHint"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_medium"
+                        android:textColor="@color/textSecondary"
+                         />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:text="Attachments"
+                        android:textColor="@color/textTitle"
+                        android:textSize="@dimen/text_body_large"
+                        android:textStyle="bold" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="150dp"
+                                android:layout_height="150dp"
+                                android:layout_marginEnd="12dp"
+                                app:cardCornerRadius="12dp"
+                                app:cardElevation="2dp">
+
+                                <ImageView
+                                    android:id="@+id/attachment_1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/kashif" />
+                            </androidx.cardview.widget.CardView>
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="150dp"
+                                android:layout_height="150dp"
+                                android:layout_marginEnd="12dp"
+                                app:cardCornerRadius="12dp"
+                                app:cardElevation="2dp">
+
+                                <ImageView
+                                    android:id="@+id/attachment_2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/kashif" />
+                            </androidx.cardview.widget.CardView>
+
+                            <androidx.cardview.widget.CardView
+                                android:layout_width="150dp"
+                                android:layout_height="150dp"
+                                app:cardCornerRadius="12dp"
+                                app:cardElevation="2dp">
+
+                                <ImageView
+                                    android:id="@+id/attachment_3"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/kashif" />
+                            </androidx.cardview.widget.CardView>
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+
+
+
+
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Add Asset Button -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/addAssetButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="20dp"
+            app:cardBackgroundColor="@color/buttonPrimary"
+            app:cardElevation="0dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add Asset"
+                android:textColor="@color/textOnPrimary"
+                android:textSize="@dimen/text_body_large"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:gravity="center"
+                android:paddingVertical="14dp"
+                android:layout_gravity="center" />
+
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+    </ScrollView>
+
+
+</LinearLayout>
