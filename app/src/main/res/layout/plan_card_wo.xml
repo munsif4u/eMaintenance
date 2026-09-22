@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:id="@+id/planCard"
+    android:background="@color/backgroundMain">
 
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/backgroundCard"
         app:cardCornerRadius="8dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginHorizontal="16dp"
         android:layout_marginBottom="8dp"
         app:strokeColor="@color/backgroundDivider"
-        app:strokeWidth="0.5dp"
+        app:strokeWidth="1dp"
+        app:cardElevation="4dp"
         app:cardPreventCornerOverlap="true"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -23,8 +27,8 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="8dp">
+            android:layout_height="match_parent"
+            android:padding="16dp">
 
             <!-- Date Section -->
             <com.google.android.material.textview.MaterialTextView
@@ -49,9 +53,7 @@
                 android:orientation="vertical"
                 android:background="@drawable/rounded_shape"
                 android:id="@+id/date_container"
-                android:gravity="center_vertical"
-                android:paddingVertical="8dp"
-                android:paddingHorizontal="14dp"
+                android:padding="12dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -62,6 +64,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="May"
+                    android:layout_gravity="center_vertical"
                     android:textColor="@color/textPrimary"
                     android:textSize="@dimen/text_body_small"
                     android:fontFamily="@font/roboto_condensed_medium"/>
@@ -71,6 +74,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="16"
+                    android:layout_gravity="center_vertical"
                     android:layout_weight="1"
                     android:textColor="@color/textPrimary"
                     android:textSize="@dimen/text_title_medium"
@@ -83,6 +87,7 @@
                     android:layout_height="wrap_content"
                     android:text="2025"
                     android:layout_weight="1"
+                    android:layout_gravity="center_vertical"
                     android:textColor="@color/textPrimary"
                     android:textSize="@dimen/text_body_small"
                     android:fontFamily="@font/roboto_condensed_medium" />

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- ===== Primary Brand Colors ===== -->
-    <color name="colorPrimary">#1E88E5</color>        <!-- Blue -->
+    <color name="colorPrimary">#004AC6</color>        <!-- Blue -->
     <color name="colorPrimaryDark">#0A2E5C</color>    <!-- Dark Blue -->
-    <color name="colorPrimaryLight">#E3F2FD</color>   <!-- Light Blue -->
+    <color name="colorPrimaryLight">#E2EAF9</color>   <!-- Light Blue -->
 
     <!-- ===== Secondary Colors ===== -->
     <color name="colorSecondary">#607D8B</color>      <!-- Steel Gray -->
@@ -15,9 +15,9 @@
     <color name="colorAccentRed">#D32F2F</color>      <!-- Critical -->
 
     <!-- ===== Background Colors ===== -->
-    <color name="backgroundMain">#F5F7FA</color>
+    <color name="backgroundMain">#DDE3E9</color>
     <color name="backgroundCard">#FFFFFF</color>
-    <color name="backgroundDivider">#E0E0E0</color>
+    <color name="backgroundDivider">#D1D9E0</color>
 
     <!-- ===== Text Colors ===== -->
     <color name="textTitle">#263238</color>

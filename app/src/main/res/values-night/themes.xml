@@ -1,19 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.EMaintenance" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/textPrimary</item>
-        <item name="colorPrimaryVariant">@color/textHint</item>
-        <item name="colorOnPrimary">@color/textOnPrimary</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/textSecondary</item>
-        <item name="colorSecondaryVariant">@color/textHint</item>
-        <item name="colorOnSecondary">@color/textOnPrimary</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
-    </style>
-    <!-- Base application theme. -->
     <style name="Base.Theme.EMaintenance" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->

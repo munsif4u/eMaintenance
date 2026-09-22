@@ -10,7 +10,13 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import com.example.emaintenance.R;
 import com.example.emaintenance.databinding.FragmentOperationBinding;
-import com.example.emaintenance.ui.operations.MyWOs.MyWorkOrdersFragment;
+import com.example.emaintenance.ui.operations.site.activityCreateNewSite;
+import com.example.emaintenance.ui.operations.site.MyTeamFragment;
+import com.example.emaintenance.ui.operations.site.TeamMemberFragment;
+import com.example.emaintenance.ui.operations.workorders.AssignedWorkOrdersFragment;
+import com.example.emaintenance.ui.operations.workorders.MyWOHistoryFragment;
+import com.example.emaintenance.ui.operations.workorders.WorkOrderApprovalFragment;
+import com.example.emaintenance.ui.operations.workorders.mywos.MyWorkOrdersFragment;
 
 public class OperationFragment extends Fragment {
 
@@ -19,6 +25,7 @@ public class OperationFragment extends Fragment {
 
     @Override
     public View onCreateView(
+            @NonNull
             LayoutInflater inflater,
             ViewGroup container,
             Bundle savedInstanceState) {
@@ -32,28 +39,49 @@ public class OperationFragment extends Fragment {
             @NonNull View view,
             @Nullable Bundle savedInstanceState) {
 
-        super.onViewCreated(view, savedInstanceState);
+        super.onViewCreated(view,
+                savedInstanceState);
 
-        // My Work Orders
-        binding.cardMyWOs.setOnClickListener(v ->
-                openFragment(new MyWorkOrdersFragment())
-        );
+        setupClickListeners();
 
-        // Assigned Work Orders
-        binding.cardAssignedWOs.setOnClickListener(v ->
-                openFragment(new AssignedWorkOrdersFragment())
-        );
-
-        // Pending Work Orders
-        binding.cardPendingWOs.setOnClickListener(v ->
-                openFragment(new PendingWorkOrdersFragment())
-        );
-
-        // Work Order History
-        binding.cardMyWOsHistory.setOnClickListener(v ->
-                openFragment(new MyWOHistoryFragment())
-        );
     }
+
+        private void setupClickListeners(){
+
+            // My Work Orders
+            binding.cardMyWOs.setOnClickListener(v ->
+                    openFragment(new MyWorkOrdersFragment()));
+            //Assign Work Order
+            binding.cardAssignedWOs.setOnClickListener(v ->
+                    openFragment(new AssignedWorkOrdersFragment()));
+
+            // Approval Work Orders
+            binding.cardApproval.setOnClickListener(v ->
+                    openFragment(new WorkOrderApprovalFragment()));
+
+            // Work Orders History
+            binding.myWOsHistory.setOnClickListener(v ->
+                    openFragment(new MyWOHistoryFragment()));
+
+
+
+            //Join Team
+            binding.JoinTeam.setOnClickListener(v ->
+                    openFragment(new activityCreateNewSite()));
+            //My Team
+            binding.cardMyTeam.setOnClickListener(v ->
+                    openFragment(new MyTeamFragment()));
+            //Team Member
+            binding.cardTeamMember.setOnClickListener(v ->
+                    openFragment(new TeamMemberFragment()));
+
+            //Creat Team
+            binding.cardCreatteam.setOnClickListener(v ->
+                    openFragment(new activityCreateNewSite()));
+
+        }
+
+
 
     private void openFragment(Fragment fragment) {
         requireActivity()
@@ -62,5 +90,11 @@ public class OperationFragment extends Fragment {
                 .replace(R.id.container, fragment)
                 .addToBackStack(null)
                 .commit();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

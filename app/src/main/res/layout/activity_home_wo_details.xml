@@ -13,7 +13,6 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:fillViewport="true"
-        android:padding="16dp"
         app:layout_constraintBottom_toTopOf="@id/button_container"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -38,9 +37,9 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                android:layout_margin="16dp"
+                app:cardElevation="4dp"
                 app:cardBackgroundColor="@color/backgroundCard">
 
                 <LinearLayout
@@ -117,6 +116,7 @@
                                 android:text="Time"
                                 android:textColor="@color/textPrimary"
                                 android:textSize="@dimen/text_body_large" />
+
 
                             <com.google.android.material.textview.MaterialTextView
                                 android:id="@+id/wo_time"
@@ -236,9 +236,9 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="2dp"
+                android:layout_marginHorizontal="16dp"
+                app:cardElevation="4dp"
                 app:cardBackgroundColor="@color/backgroundCard">
 
                 <LinearLayout
@@ -329,7 +329,7 @@
                                 android:layout_marginTop="8dp"
                                 android:background="@drawable/text_background"
                                 android:drawableStart="@drawable/floor_icon"
-                                android:drawablePadding="8dp"
+                                android:gravity="center"
                                 android:fontFamily="@font/roboto_condensed_medium"
                                 android:text="1st Floor"
                                 android:textColor="@color/textSecondary"
@@ -361,7 +361,7 @@
                                 android:layout_marginTop="8dp"
                                 android:background="@drawable/text_background"
                                 android:drawableStart="@drawable/floor_icon"
-                                android:drawablePadding="8dp"
+                                android:gravity="center"
                                 android:fontFamily="@font/roboto_condensed_medium"
                                 android:text="Summit Tower"
                                 android:textColor="@color/textSecondary"
@@ -377,8 +377,9 @@
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:layout_marginHorizontal="16dp"
                 android:fontFamily="@font/roboto_condensed_medium"
                 android:text="Attachments"
                 android:textColor="@color/textTitle"
@@ -388,8 +389,8 @@
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:scrollbars="none">
+                android:scrollbars="none"
+                android:layout_marginHorizontal="16dp">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -446,8 +447,9 @@
             <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="8dp"
                 android:fontFamily="@font/roboto_condensed_medium"
                 android:text="Comments"
                 android:textColor="@color/textTitle"
@@ -458,9 +460,9 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
                 app:cardCornerRadius="12dp"
-                app:cardElevation="2dp"
+                app:cardElevation="4dp"
+                android:layout_marginHorizontal="16dp"
                 app:cardBackgroundColor="@color/backgroundCard">
 
                 <LinearLayout
@@ -531,15 +533,14 @@
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="16dp"
+                android:layout_margin="16dp"
                 android:fontFamily="@font/roboto_condensed_medium"
-                android:padding="12dp"
+                android:padding="16dp"
                 android:text="Add Comment"
                 android:textAllCaps="false"
                 android:textColor="@color/buttonPrimary"
                 android:textSize="@dimen/text_body_medium"
-                app:cornerRadius="32dp"
+                app:cornerRadius="16dp"
                 app:icon="@drawable/add_icon"
                 app:iconTint="@color/iconPrimary"
                 app:strokeColor="@color/backgroundDivider"
@@ -552,10 +553,10 @@
         android:id="@+id/button_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginVertical="4dp"
         android:background="@color/backgroundMain"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
+        android:layout_marginBottom="16dp"
+        android:layout_marginHorizontal="16dp"
         android:weightSum="2"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/home_wo_scrollview">
@@ -566,27 +567,26 @@
             android:layout_height="wrap_content"
             android:layout_marginEnd="12dp"
             android:layout_weight="1"
-            android:background="@color/backgroundCard"
             android:backgroundTint="@color/buttonPrimary"
             android:fontFamily="@font/roboto_condensed_medium"
             android:padding="8dp"
+            app:cornerRadius="16dp"
             android:text="Attend"
             android:gravity="center"
             android:textAllCaps="false"
             android:textColor="@color/textOnPrimary"
-            android:textSize="@dimen/text_body_large"
-             />
+            android:textSize="@dimen/text_body_large" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_assign"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@color/backgroundCard"
             android:backgroundTint="@color/buttonPrimary"
             android:fontFamily="@font/roboto_condensed_medium"
             android:padding="8dp"
             android:text="Assign To"
+            app:cornerRadius="16dp"
             android:gravity="center"
             android:textAllCaps="false"
             android:textColor="@color/textOnPrimary"

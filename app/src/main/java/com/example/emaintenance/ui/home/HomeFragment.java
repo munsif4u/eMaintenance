@@ -11,7 +11,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
-import com.example.emaintenance.ui.home.adapter.HomeRecyclerViewAdapter;
+import com.example.emaintenance.ui.home.adapter.HomeAdapter;
 import com.example.emaintenance.utils.FilterBottomSheet;
 import com.example.emaintenance.R;
 
@@ -67,7 +67,7 @@ public class HomeFragment extends Fragment {
                 "Clogged sink in the pantry.", "Bilal Hassan", "Maintenance", "10th Floor"));
 
         // ✔️ SET ADAPTER AFTER LIST IS READY
-        recycleView.setAdapter(new HomeRecyclerViewAdapter(homeRecyclerholder));
+        recycleView.setAdapter(new HomeAdapter(homeRecyclerholder));
 
         // ✔️ FILTER BUTTON
         ImageView ivFilter = view.findViewById(R.id.filterIcon);

@@ -3,10 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginHorizontal="16dp"
     app:cardBackgroundColor="@color/backgroundCard"
     app:cardCornerRadius="16dp"
-    app:cardElevation="0dp">
+    app:cardElevation="4dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,6 +25,8 @@
             android:src="@drawable/profile"
             app:civ_border_color="@color/backgroundDivider"
             app:civ_border_width="1dp" />
+        <!-- Status Indicator -->
+
 
         <!-- Member Info -->
         <LinearLayout
@@ -47,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Technician • Active"
+                android:text="Technician"
                 android:textColor="@color/textHint"
                 android:textSize="@dimen/text_body_medium"
                 android:fontFamily="@font/roboto_condensed_medium" />
@@ -63,14 +66,7 @@
                 android:fontFamily="@font/roboto_condensed_medium" />
         </LinearLayout>
 
-        <!-- Status Indicator -->
-        <View
-            android:id="@+id/statusIndicator"
-            android:layout_width="8dp"
-            android:layout_height="8dp"
-            android:layout_marginEnd="16dp"
-            android:background="@drawable/circle_background"
-            app:backgroundTint="@color/iconPrimary" />
+
 
         <!-- More Options -->
         <ImageView
@@ -78,6 +74,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/down_arrow_icon"
-            app:tint="@color/iconPrimary" />
+            app:tint="@color/iconPrimary"
+            android:layout_gravity="bottom"/>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

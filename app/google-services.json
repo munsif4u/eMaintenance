@@ -1,0 +1,69 @@
+{
+  "project_info": {
+    "project_number": "307348990910",
+    "firebase_url": "https://looklost-25d72d20-default-rtdb.firebaseio.com",
+    "project_id": "looklost-25d72d20",
+    "storage_bucket": "looklost-25d72d20.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:307348990910:android:7a9d0a6396c5c123bea7ef",
+        "android_client_info": {
+          "package_name": "com.example.emaintenance"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "307348990910-sgsm4h9bsk7romakfb9be69p6orhaa9v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCe5IPftA8R0LzwbBjxKFtq_gyZvmrQdnI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "307348990910-sgsm4h9bsk7romakfb9be69p6orhaa9v.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:307348990910:android:22348bc48297b19dbea7ef",
+        "android_client_info": {
+          "package_name": "com.example.looklost"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "307348990910-sgsm4h9bsk7romakfb9be69p6orhaa9v.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCe5IPftA8R0LzwbBjxKFtq_gyZvmrQdnI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "307348990910-sgsm4h9bsk7romakfb9be69p6orhaa9v.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

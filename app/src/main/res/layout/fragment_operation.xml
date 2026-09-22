@@ -4,703 +4,926 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/backgroundMain"
     android:orientation="vertical"
-    tools:context=".ui.operations.OperationFragment"
-    android:background="@color/backgroundMain">
+    tools:context=".ui.operations.OperationFragment">
 
     <!-- Header Section -->
-    <com.google.android.material.card.MaterialCardView
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardCornerRadius="0dp"
-        app:cardElevation="4dp"
-        app:cardBackgroundColor="@color/backgroundMain">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:layout_margin="16dp">
-
-                    <com.google.android.material.imageview.ShapeableImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:src="@drawable/back_arrow"
-                        app:tint="@color/iconPrimary" />
-
-                    <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/header_title"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="10dp"
-                        android:layout_marginEnd="4dp"
-                        android:textColor="@color/textTitle"
-                        android:textSize="@dimen/text_title_large"
-                        android:text="Operations"
-                        android:fontFamily="@font/roboto_condensed_medium"
-                        android:textStyle="bold"
-                        android:maxLines="1"
-                        android:ellipsize="end" />
-
-
-                </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/back_arrow"
+        app:navigationIconTint="@color/colorPrimary"
+        app:title="Operations"
+        app:titleTextColor="@color/colorPrimary" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/backgroundMain"
-        android:paddingHorizontal="16dp">
-
-        <!-- Header Section -->
+        android:layout_height="wrap_content">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Work Order and Task Management Section -->
+            <!-- Section Header -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="12dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:letterSpacing="0.08"
+                android:layout_marginHorizontal="16dp"
                 android:text="Work Orders Management"
-                android:textColor="@color/textPrimary"
-                android:textSize="@dimen/text_title_medium"
-                android:fontFamily="@font/roboto_condensed_medium"
-                android:textStyle="bold" />
+                android:textAllCaps="true"
+                android:textColor="@color/textSecondary"
+                android:textSize="16sp" />
 
-            <!-- Grid Container for Work Order Section -->
+
+
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:columnCount="2"
-                android:rowCount="2"
-                android:alignmentMode="alignBounds"
-                android:columnOrderPreserved="false">
+                android:columnCount="2">
 
-                <!-- My Work Orders Card -->
                 <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="140dp"
                     android:id="@+id/cardMyWOs"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="16dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardElevation="4dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginBottom="16dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/iconPrimary"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="My WOs"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
+                            android:layout_marginTop="@dimen/padding_small"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                            android:text="My Work Order"
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:text="Your active Work orders"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
                             android:text="5 Active"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Assigned Tasks Card -->
                 <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="140dp"
                     android:id="@+id/cardAssignedWOs"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="16dp"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/iconPrimary"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Assigned WOs"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
+                            android:layout_marginTop="@dimen/padding_small"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                            android:text="Assigned Work Order"
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:text="Delegated to others"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
                             android:text="12 Pending"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Pending Approvals Card -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardApproval"
                     android:layout_width="0dp"
-                    android:layout_height="140dp"
-                    android:id="@+id/cardPendingWOs"
+                    android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginBottom="16dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardElevation="4dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/iconPrimary"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Pending WOs"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="3 Waiting"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="@dimen/padding_small"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="Approval"
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:text="Your Approval Required"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="5 Active"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Completed History Card -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/myWOsHistory"
                     android:layout_width="0dp"
-                    android:layout_height="140dp"
-                    android:id="@+id/cardMyWOsHistory"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="16dp"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/iconPrimary"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/padding_small"
+                            android:fontFamily="@font/roboto_condensed_medium"
                             android:text="My WOs History"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="47 Records"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="Work Orders History"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="12 Pending"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
             </GridLayout>
 
-            <!-- Team and Collaboration Section -->
+            <!-- Section Header -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:letterSpacing="0.08"
+                android:layout_marginHorizontal="16dp"
                 android:text="Teams Management"
-                android:textColor="@color/textPrimary"
-                android:textSize="@dimen/text_title_medium"
-                android:fontFamily="@font/roboto_condensed_medium"
-                android:textStyle="bold" />
+                android:textAllCaps="true"
+                android:textColor="@color/textSecondary"
+                android:textSize="16sp" />
 
-            <!-- Grid Container for Team Section -->
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:columnCount="2"
-                android:rowCount="2"
-                android:alignmentMode="alignBounds"
-                android:columnOrderPreserved="false">
+                android:columnCount="2">
 
-                <!-- Join Team Card -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/JoinTeam"
                     android:layout_width="0dp"
-                    android:layout_height="140dp"
-                    android:id="@+id/cardJoinTeam"
+                    android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="16dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardElevation="4dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginBottom="16dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/colorSecondary"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Join Team"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Join Teams Here"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="@dimen/padding_small"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="Join Site"
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:text="Join New Site"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="5 Active"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Create Team Card -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardCreateSite"
                     android:layout_width="0dp"
-                    android:layout_height="140dp"
-                    android:id="@+id/cardCreateTeam"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="16dp"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/colorSecondary"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Create Team"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Create Teams Here"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="@dimen/padding_small"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="Create Site"
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:text="Creat New Site"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="12 Pending"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Team Members Card -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardSiteStaff"
                     android:layout_width="0dp"
-                    android:layout_height="140dp"
-                    android:id="@+id/cardTeamMember"
+                    android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="16dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardElevation="4dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginBottom="16dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/colorSecondary"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Team Members"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="8 Members"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="@dimen/padding_small"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="Site Staff"
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:text="Current Site Staff"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="5 Active"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- My Teams Card -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardMySite"
                     android:layout_width="0dp"
-                    android:layout_height="140dp"
-                    android:id="@+id/cardMyTeams"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="16dp"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/colorSecondary"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="My Teams"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="2 Teams"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="@dimen/padding_small"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="My Sites"
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:text="My Join Sites"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="23 dead"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
             </GridLayout>
 
-            <!-- Asset Management Section -->
+            <!-- Section Header -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:text="Asset Management"
-                android:textColor="@color/textTitle"
-                android:textSize="@dimen/text_title_medium"
                 android:fontFamily="@font/roboto_condensed_medium"
-                android:textStyle="bold" />
+                android:letterSpacing="0.08"
+                android:text="Asset Management"
+                android:layout_marginHorizontal="16dp"
+                android:textAllCaps="true"
+                android:textColor="@color/textSecondary"
+                android:textSize="16sp" />
 
-            <!-- Grid Container for Asset Management Section -->
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="32dp"
-                android:columnCount="2"
-                android:rowCount="2"
-                android:alignmentMode="alignBounds"
-                android:columnOrderPreserved="false">
+                android:columnCount="2">
 
-                <!-- Add Asset Card -->
                 <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="140dp"
                     android:id="@+id/cardAddAsset"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="16dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardElevation="4dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginBottom="16dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/textTitle"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/padding_small"
+                            android:fontFamily="@font/roboto_condensed_medium"
                             android:text="Add Asset"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Add New Assets"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="Add New Asset"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="5 Active"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Asset List Card -->
                 <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="140dp"
                     android:id="@+id/cardAssetList"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/textTitle"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/padding_small"
+                            android:fontFamily="@font/roboto_condensed_medium"
                             android:text="Asset List"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="125 Assets"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="Total Asset List"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="Total Asset: 25"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Asset Schedule Card -->
                 <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="140dp"
                     android:id="@+id/cardAssetSchedule"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
+                    app:cardCornerRadius="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginBottom="16dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardElevation="4dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/textTitle"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/padding_small"
+                            android:fontFamily="@font/roboto_condensed_medium"
                             android:text="Asset Schedule"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Create Assets Schedule"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="23 Asset Scheduled"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="5 Active"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- Asset Lifecycle Card -->
                 <androidx.cardview.widget.CardView
+                    android:id="@+id/cardAssetHealth"
                     android:layout_width="0dp"
-                    android:layout_height="140dp"
-                    android:id="@+id/cardAssetLifeCycle"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="16dp"
                     android:layout_columnWeight="1"
-                    android:layout_margin="8dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="2dp"
                     app:cardBackgroundColor="@color/backgroundCard"
-                    >
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="4dp"
+                    app:strokeColor="@color/backgroundDivider"
+                    app:strokeWidth="1dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="start"
                         android:orientation="vertical"
-                        android:padding="16dp"
-                        android:gravity="center">
+                        android:padding="@dimen/padding_medium">
 
-                        <ImageView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            android:src="@drawable/calendar_icon"
-                            app:tint="@color/textTitle"
-                            android:alpha="0.9"
-                            android:layout_marginBottom="8dp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Asset Lifecycle"
-                            android:textColor="@color/textPrimary"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:textStyle="bold"
-                            android:gravity="center" />
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_icon_rounded"
+                            android:backgroundTint="@color/colorPrimaryLight">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/calendar_icon"
+                                app:tint="@color/colorPrimary" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Warranty Info"
-                            android:textColorHint="@color/textHint"
-                            android:textSize="@dimen/text_body_small"
+                            android:layout_marginTop="@dimen/padding_small"
                             android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginTop="4dp" />
+                            android:text="Asset Health"
+                            android:textColor="@color/textTitle"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="4dp"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:text="Asset Health"
+                            android:textColor="@color/textHint"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill"
+                            android:backgroundTint="@color/colorPrimaryLight"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingBottom="3dp"
+                            android:text="12 Pending"
+                            android:textColor="@color/open"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -711,25 +934,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="24dp"
+                android:layout_marginTop="@dimen/padding_small"
+                android:layout_marginBottom="@dimen/padding_small"
+                android:alpha="0.7"
+                android:fontFamily="@font/roboto_condensed_medium"
                 android:text="eMaintenance v1.0"
                 android:textColor="@color/textHint"
-                android:fontFamily="@font/roboto_condensed_medium"
-                android:textSize="@dimen/text_body_small"
-                android:alpha="0.7" />
+                android:textSize="@dimen/text_body_small" />
 
         </LinearLayout>
     </ScrollView>
 
 </LinearLayout>
-
-
-
-
-
-
-
-
-
-

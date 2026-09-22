@@ -1,0 +1,223 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/backgroundMain">
+
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardTechnicalCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:cardBackgroundColor="@color/backgroundCard"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <!-- Section title -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvTechnicalCategoryTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:text="Add Technical Category"
+                android:textColor="@color/colorPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Suggested category chips -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupSuggestedCategories"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:chipSpacingHorizontal="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTechnicalCategoryTitle">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipElectrician"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:text="Electrician"
+                    app:chipBackgroundColor="@color/backgroundCard"
+                    app:chipIconTint="@color/iconPrimary" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipHvacTech"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:text="HVAC Technician"
+                    app:chipBackgroundColor="@color/backgroundCard"
+                    app:chipIconTint="@color/iconPrimary" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPlumber"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:text="Plumber"
+                    app:chipBackgroundColor="@color/backgroundCard"
+                    app:chipIconTint="@color/iconPrimary" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipElevatorTech"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:text="Elevator Technician"
+                    app:chipBackgroundColor="@color/backgroundCard"
+                    app:chipIconTint="@color/iconPrimary" />
+
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipCarpenter"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:text="Carpenter"
+                    app:chipBackgroundColor="@color/backgroundCard"
+                    app:chipIconTint="@color/iconPrimary" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipMason"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:text="Mason"
+                    app:chipBackgroundColor="@color/backgroundCard"
+                    app:chipIconTint="@color/iconPrimary" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipGensetTechnician"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:text="Genset Technician"
+                    app:chipBackgroundColor="@color/backgroundCard"
+                    app:chipIconTint="@color/iconPrimary" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPainter"
+                    style="@style/Widget.Material3.Chip.Suggestion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:text="Painter"
+                    app:chipBackgroundColor="@color/backgroundCard"
+                    app:chipIconTint="@color/iconPrimary" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Custom category input row -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilCustomCategory"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:hint="Add More Categories"
+                app:boxCornerRadiusBottomEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxStrokeColor="@color/backgroundDivider"
+                app:expandedHintEnabled="false"
+                app:hintTextColor="@color/textHint"
+                app:layout_constraintEnd_toStartOf="@id/btnAddCategory"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/chipGroupSuggestedCategories">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etCustomCategory"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:hint="e.g. Housekeeping"
+                    android:inputType="text"
+                    android:textColor="@color/textOnPrimary" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddCategory"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:text="Add"
+                app:backgroundTint="@color/colorPrimary"
+                app:layout_constraintBottom_toBottomOf="@id/tilCustomCategory"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tilCustomCategory"
+                app:layout_constraintTop_toTopOf="@id/tilCustomCategory" />
+
+            <!-- Added categories label -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/tvAddedCategoriesLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:text="Added Categories"
+                android:textColor="@color/textPrimary"
+                android:textSize="13sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tilCustomCategory" />
+
+            <!-- Added categories — removable chips, populated at runtime -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupAddedCategories"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:chipSpacingHorizontal="8dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvAddedCategoriesLabel" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNextFloor"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="@color/colorPrimary"
+        android:fontFamily="@font/roboto_condensed_medium"
+        android:paddingVertical="12dp"
+        android:text="Finish &amp; Launch Site"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        app:cornerRadius="32dp"
+        app:icon="@drawable/ic_launch"
+        app:iconGravity="textEnd"
+
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

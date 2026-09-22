@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/backgroundCard"
+    android:background="@color/backgroundMain"
     tools:context=".ui.tickets.TicketFragment">
 
     <!-- Header Section -->
@@ -44,8 +44,8 @@
         android:id="@+id/home_wo_scrollview"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="@drawable/home_wo_details_shap"
         android:fillViewport="true"
+        android:elevation="4dp"
         app:layout_constraintBottom_toTopOf="@id/button_container"
         app:layout_constraintTop_toBottomOf="@id/header_section">
 
@@ -53,6 +53,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:background="@drawable/home_wo_details_shap"
             android:padding="16dp">
 
             <!-- Category Section -->
@@ -319,7 +320,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center"
                         android:orientation="vertical"
                         android:padding="16dp">
@@ -348,34 +349,37 @@
         </LinearLayout>
 
 
+
     </ScrollView>
+
 
     <!-- Button Container -->
     <LinearLayout
         android:id="@+id/button_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/backgroundMain"
-        android:elevation="8dp"
+        android:background="@color/backgroundCard"
+        android:elevation="4dp"
         android:orientation="vertical"
         android:padding="8dp"
+
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/home_wo_scrollview">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/create_button"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:backgroundTint="@color/buttonPrimary"
             android:fontFamily="@font/roboto_condensed_medium"
             android:text="Create Ticket"
             android:textAllCaps="false"
             android:textColor="@color/textOnPrimary"
-            android:textSize="16sp"
+            android:textSize="18sp"
             android:textStyle="bold"
             app:cornerRadius="12dp"
-            app:elevation="0dp" />
+            app:elevation="4dp" />
     </LinearLayout>
 
 

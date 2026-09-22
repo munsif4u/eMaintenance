@@ -3,32 +3,27 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item android:id="@+id/home"
-        android:title="Home"
-        android:enabled="true"
-        android:icon="@drawable/home"
+        android:title="@string/nav_home"
+        android:icon="@drawable/home_state"
         />
 
     <item android:id="@+id/stats"
-        android:title="Stats"
-        android:enabled="true"
-        android:icon="@drawable/stats"
+        android:title="@string/nav_stats"
+        android:icon="@drawable/chart_state"
         />
 
     <item android:id="@+id/ticket"
-        android:title="Ticket"
-        android:enabled="true"
-        android:icon="@drawable/ticket"
+        android:title="@string/nav_ticket"
+        android:icon="@drawable/ticket_state"
         />
 
     <item android:id="@+id/plan"
-        android:title="PlanWO"
-        android:enabled="true"
-        android:icon="@drawable/plan"/>
+        android:title="Plan"
+        android:icon="@drawable/plan_state"/>
 
     <item android:id="@+id/operations"
-        android:title="Operations"
-        android:enabled="true"
-        android:icon="@drawable/update_site_icon" />
+        android:title="Ops"
+        android:icon="@drawable/operation_state" />
 
 
 </menu>

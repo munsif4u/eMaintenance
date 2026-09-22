@@ -1,432 +1,310 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    tools:context=".ui.operations.assets.AssetDetailsFragment"
     android:background="@color/backgroundMain"
-    android:id="@+id/assetCard"
-    tools:context=".ui.operations.AddAssetFragment">
+    android:id="@+id/asset_details">
 
     <!-- Top Bar -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/topBar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/backgroundMain"
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="16dp"
-            android:gravity="center_vertical">
-
-            <ImageView
-                android:id="@+id/backButton"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginEnd="16dp"
-                android:src="@drawable/back_arrow"
-                app:tint="@color/iconPrimary" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Add Asset"
-                android:textColor="@color/textTitle"
-                android:textSize="@dimen/text_title_large"
-                android:textStyle="bold"
-                android:fontFamily="@font/roboto_condensed_medium" />
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/back_arrow"
+        app:navigationIconTint="@color/colorPrimary"
+        app:title="Add New Asset"
+        app:titleTextColor="@color/colorPrimary" />
 
     <ScrollView
-        android:id="@+id/scrollView"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/topBar">
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:orientation="vertical">
 
-            <!-- Asset Image Section -->
-            <TextView
+            <!-- Basic Info Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginBottom="12dp"
-                android:text="Asset Image"
-                android:textColor="@color/textTitle"
-                android:textSize="@dimen/text_title_medium"
-                android:fontFamily="@font/roboto_condensed_medium"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="8dp"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                app:cardBackgroundColor="@color/backgroundCard">
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="4dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="24dp">
+                    android:padding="16dp"
+                    android:background="@color/backgroundCard">
 
-                    <ImageView
-                        android:id="@+id/assetImagePreview"
-                        android:layout_width="120dp"
-                        android:layout_height="120dp"
-                        android:src="@drawable/add_photo"
-                        android:scaleType="centerCrop"
-                        android:background="@color/backgroundCard"
-                        android:padding="24dp"
-                        app:tint="@color/iconPrimary" />
 
-                    <androidx.cardview.widget.CardView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        app:cardCornerRadius="20dp"
-                        app:cardBackgroundColor="@color/backgroundCard"
-                        app:cardElevation="2dp">
-
-                        <TextView
-                            android:id="@+id/uploadImageButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Upload Image"
-                            android:textColor="@color/textHint"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:paddingHorizontal="24dp"
-                            android:paddingVertical="8dp" />
-
-                    </androidx.cardview.widget.CardView>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Basic Information Section -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginBottom="12dp"
-                android:text="Basic Information"
-                android:textColor="@color/textTitle"
-                android:textSize="@dimen/text_title_medium"
-                android:fontFamily="@font/roboto_condensed_medium"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="8dp"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                app:cardBackgroundColor="@color/backgroundCard">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-
-                    <!-- Asset Name -->
-                    <LinearLayout
+                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:text="Basic Info"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_large"
+                        android:textStyle="bold"
+                        android:textColor="@color/textTitle"
+                        />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Asset Name *"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@color/backgroundCard"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/backgroundDivider"
-                            app:boxStrokeWidth="1dp">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/assetNameInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Enter asset name"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/backgroundDivider"
+                        android:layout_marginBottom="8dp"/>
 
                     <!-- Asset ID -->
-                    <LinearLayout
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAssetId"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="16dp"
+                        android:hint="Asset ID"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Asset ID *"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetID"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@color/backgroundCard"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/backgroundDivider"
-                            app:boxStrokeWidth="1dp">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="SBT-FAS-002" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/assetIdInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Enter asset ID"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
+
+
+                    <!-- Asset Description -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAssetName"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:hint="Asset Name"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Asset Name" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
 
                     <!-- Asset Type -->
-                    <LinearLayout
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAssetType"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Asset Type"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Asset Type *"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/assetTypeLayout"
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetType"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@color/backgroundCard"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/textHint"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="dropdown_menu"
-                            app:endIconDrawable="@drawable/down_arrow_icon">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Asset Type" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/assetTypeInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Select asset type"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:focusable="false"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Manufacturer -->
-                    <LinearLayout
+
+                    <!-- Calendar -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAssetManufacture"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Asset Manufacturer"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Manufacturer"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetManufacturer"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@color/backgroundCard"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/textHint"
-                            app:boxStrokeWidth="1dp">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Asset Manufacturer" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/manufacturerInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Enter manufacturer name"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Model Number -->
-                    <LinearLayout
+
+
+                    <!-- Asset Health -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAssetModel"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Asset Model Number"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Model Number"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetModel"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@color/backgroundCard"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/backgroundDivider"
-                            app:boxStrokeWidth="1dp">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Asset Model Number" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/modelNumberInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Enter model number"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Serial Number -->
-                    <LinearLayout
+
+
+                    <!-- Comments -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAssetSerialNumber"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Asset Serial Number"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Serial Number"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetSerialNumber"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@color/backgroundCard"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/backgroundDivider"
-                            app:boxStrokeWidth="1dp">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Asset Serial Number" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/serialNumberInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Enter serial number"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
-            <!-- Status Section -->
-            <TextView
+            <!-- Status Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginBottom="12dp"
-                android:text="Asset Status"
-                android:textColor="@color/textTitle"
-                android:textSize="@dimen/text_title_medium"
-                android:fontFamily="@font/roboto_condensed_medium"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="8dp"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                app:cardBackgroundColor="@color/backgroundCard">
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="4dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="16dp"
+                    android:background="@color/backgroundCard">
 
+                    <!-- Card Header -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Asset Status"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_large"
+                        android:textStyle="bold"
+                        android:textColor="@color/textTitle" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/backgroundDivider"
+                        android:layout_marginBottom="8dp"/>
 
                     <!-- Status -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
+                        android:layout_marginTop="8dp"
                         android:layout_marginBottom="16dp">
 
                         <TextView
@@ -517,456 +395,507 @@
                     </LinearLayout>
 
                     <!-- Asset Health -->
-                    <LinearLayout
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAssetHealth"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Asset Health"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Asset Health"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetHealth"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@color/backgroundMain"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/textHint"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="custom"
-                            app:endIconDrawable="@drawable/calendar_icon"
-                            app:endIconTint="@color/textHint">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Asset Health" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Good/Bad"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:focusable="false"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Purchase Date -->
-                    <LinearLayout
+
+                    <!-- Asset Description -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAssetPurchaseDate"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Asset Purchase Date"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Purchase Date"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/purchaseDateLayout"
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetPurchaseDate"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@android:color/white"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/textHint"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="custom"
-                            app:endIconDrawable="@drawable/calendar_icon"
-                            app:endIconTint="@color/textHint">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Asset Purchase Date" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/purchaseDateInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Select purchase date"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:drawableEnd="@drawable/calendar_icon"
-                                android:focusable="false"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Warranty Expiry -->
-                    <LinearLayout
+
+                    <!-- Asset Warranty -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilAssetExpiry"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Asset Warranty Expiry"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Warranty Expiry Date"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/warrantyDate"
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetExpiry"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@color/backgroundCard"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/backgroundDivider"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="custom"
-                            app:endIconDrawable="@drawable/calendar_icon"
-                            app:endIconTint="@color/textHint">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Asset Warranty Expiry" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/warrantyDateInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Select warranty expiry date"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:focusable="false"
-                                android:drawableEnd="@drawable/calendar_icon"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
+
+
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
-            <!-- Location Section -->
-
-            <TextView
+            <!-- Location Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginBottom="12dp"
-                android:text="Asset Location"
-                android:textColor="@color/textTitle"
-                android:textSize="@dimen/text_title_medium"
-                android:fontFamily="@font/roboto_condensed_medium"
-                android:textStyle="bold" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="8dp"
-                android:layout_marginBottom="24dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                app:cardBackgroundColor="@color/backgroundCard">
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="4dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="16dp"
+                    android:background="@color/backgroundCard">
 
-                    <!-- Site/Location -->
-                    <LinearLayout
+
+                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:text="Asset Location"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_body_large"
+                        android:textStyle="bold"
+                        android:textColor="@color/textTitle" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Site/(Plant Location) *"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@color/backgroundDivider"
+                        android:layout_marginBottom="8dp"/>
 
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/locationLayout"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@android:color/white"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/textHint"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="dropdown_menu"
-                            app:endIconDrawable="@drawable/down_arrow_icon">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/locationInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Select site/location"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:focusable="false"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
-
-                    <!-- Building -->
-                    <LinearLayout
+                    <!-- Asset ID -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilSite"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Site (Plant Location)"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        android:layout_marginTop="8dp"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Building"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/departmentLayout"
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etSite"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@android:color/white"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/textHint"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="dropdown_menu"
-                            app:endIconDrawable="@drawable/down_arrow_icon">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Site Location" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/departmentInput"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Write Building Name Here"
-                                android:textColor="@color/textHint"
-                                android:textSize="14sp"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:focusable="false"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Floor -->
-                    <LinearLayout
+
+
+
+                    <!-- Asset Description -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilBuildingName"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:layout_marginBottom="16dp">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Building"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Floor"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_large"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etAssetBuildingName"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@android:color/white"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/textHint"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="custom"
-                            app:endIconDrawable="@drawable/calendar_icon"
-                            app:endIconTint="@color/textHint">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Building Name" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Write Floor Here"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:focusable="false"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Department -->
-                    <LinearLayout
+
+
+                    <!-- Asset Type -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilFloor"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Floor"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Department"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etFloor"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@android:color/white"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/backgroundDivider"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="custom"
-                            app:endIconDrawable="@drawable/calendar_icon"
-                            app:endIconTint="@color/textHint">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Floor" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Write Department Name Here"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:focusable="false"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Room Space -->
-                    <LinearLayout
+
+
+                    <!-- Calendar -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilDepartment"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Department"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Room Space"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/warrantyDateLayout"
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etDepartment"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@android:color/white"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/backgroundDivider"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="custom"
-                            app:endIconDrawable="@drawable/calendar_icon"
-                            app:endIconTint="@color/textHint">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Department" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Write Room Name Here"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:focusable="false"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Line Number -->
-                    <LinearLayout
+
+
+                    <!-- Asset Health -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilRoomSpace"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_marginBottom="16dp"
+                        android:hint="Room Space"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Line Number"
-                            android:textColor="@color/textTitle"
-                            android:textSize="@dimen/text_body_medium"
-                            android:fontFamily="@font/roboto_condensed_medium"
-                            android:layout_marginBottom="8dp" />
-
-                        <com.google.android.material.textfield.TextInputLayout
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etRoomSpace"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            app:boxBackgroundMode="outline"
-                            app:boxBackgroundColor="@android:color/white"
-                            app:boxCornerRadiusTopStart="8dp"
-                            app:boxCornerRadiusTopEnd="8dp"
-                            app:boxCornerRadiusBottomStart="8dp"
-                            app:boxCornerRadiusBottomEnd="8dp"
-                            app:boxStrokeColor="@color/backgroundDivider"
-                            app:boxStrokeWidth="1dp"
-                            app:endIconMode="custom"
-                            app:endIconDrawable="@drawable/calendar_icon"
-                            app:endIconTint="@color/textHint">
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Room Space" />
 
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:hint="Write Line Number Here"
-                                android:textColor="@color/textHint"
-                                android:textSize="@dimen/text_body_medium"
-                                android:fontFamily="@font/roboto_condensed_medium"
-                                android:maxLines="1"
-                                android:focusable="false"
-                                android:clickable="true" />
-                        </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+
+
+                    <!-- Comments -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilLineNumber"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:hint="Line Number"
+                        app:startIconTint="@color/iconPrimary"
+                        app:boxStrokeColor="@color/colorSecondaryLight"
+                        app:hintTextColor="@color/textSecondary"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etLineNumber"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:textColor="@color/textSecondary"
+                            android:textSize="15sp"
+                            android:inputType="none"
+                            android:focusable="false"
+                            android:clickable="false"
+                            android:cursorVisible="false"
+                            android:text="Line Number" />
+
+                    </com.google.android.material.textfield.TextInputLayout>
 
 
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Name plate info Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:background="@color/backgroundCard">
+
+                    <!-- Card Header -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Additional Information"
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:textSize="@dimen/text_title_medium"
+                        android:textStyle="bold"
+                        android:textColor="@color/textTitle"
+                        />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/backgroundDivider"
+                        android:layout_marginBottom="8dp"/>
+
+                    <!-- Manufacturer -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginTop="8dp">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilComment"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Comment"
+                            app:startIconTint="@color/iconPrimary"
+                            app:boxStrokeColor="@color/colorSecondaryLight"
+                            app:hintTextColor="@color/textSecondary"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etComment"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/roboto_condensed_medium"
+                                android:textColor="@color/textSecondary"
+                                android:textSize="15sp"
+                                android:minLines="3"
+                                android:inputType="none"
+                                android:focusable="false"
+                                android:clickable="false"
+                                android:cursorVisible="false"
+                                android:text="Comment" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/roboto_condensed_medium"
+                            android:text="Attachments"
+                            android:textColor="@color/textTitle"
+                            android:layout_marginTop="8dp"
+                            android:textSize="@dimen/text_body_large"
+                            android:textStyle="bold" />
+
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:scrollbars="none">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="150dp"
+                                    android:layout_height="150dp"
+                                    android:layout_marginEnd="12dp"
+                                    app:cardCornerRadius="12dp"
+                                    app:cardElevation="2dp">
+
+                                    <ImageView
+                                        android:id="@+id/attachment_1"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:scaleType="centerCrop"
+                                        android:src="@drawable/kashif" />
+                                </androidx.cardview.widget.CardView>
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="150dp"
+                                    android:layout_height="150dp"
+                                    android:layout_marginEnd="12dp"
+                                    app:cardCornerRadius="12dp"
+                                    app:cardElevation="2dp">
+
+                                    <ImageView
+                                        android:id="@+id/attachment_2"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:scaleType="centerCrop"
+                                        android:src="@drawable/kashif" />
+                                </androidx.cardview.widget.CardView>
+
+                                <androidx.cardview.widget.CardView
+                                    android:layout_width="150dp"
+                                    android:layout_height="150dp"
+                                    app:cardCornerRadius="12dp"
+                                    app:cardElevation="2dp">
+
+                                    <ImageView
+                                        android:id="@+id/attachment_3"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:scaleType="centerCrop"
+                                        android:src="@drawable/kashif" />
+                                </androidx.cardview.widget.CardView>
+                            </LinearLayout>
+                        </HorizontalScrollView>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
 
+            <com.google.android.material.button.MaterialButton
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginBottom="16dp"
+                android:text="Add Asset"
+                android:elevation="4dp"
+                android:clickable="true"
+                android:focusable="true">
 
-            <!-- Add Asset Button -->
-            <androidx.cardview.widget.CardView
+            </com.google.android.material.button.MaterialButton>
+            // Add Asset Button
+            <!--<androidx.cardview.widget.CardView
                 android:id="@+id/addAssetButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp"
+                android:layout_marginBottom="16dp"
                 app:cardCornerRadius="20dp"
                 app:cardBackgroundColor="@color/buttonPrimary"
-                app:cardElevation="4dp">
+                app:cardElevation="0dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Add Asset"
-                    android:textColor="@android:color/white"
+                    android:textColor="@color/textOnPrimary"
                     android:textSize="@dimen/text_body_large"
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto_condensed_medium"
@@ -974,11 +903,12 @@
                     android:paddingVertical="14dp"
                     android:layout_gravity="center" />
 
-            </androidx.cardview.widget.CardView>
-
-
+            </androidx.cardview.widget.CardView>-->
 
         </LinearLayout>
+
     </ScrollView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</LinearLayout>

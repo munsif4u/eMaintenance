@@ -3,11 +3,12 @@ package com.example.emaintenance;
 import android.os.Bundle;
 import android.view.MenuItem;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.emaintenance.ui.home.HomeFragment;
 import com.example.emaintenance.ui.operations.OperationFragment;
-import com.example.emaintenance.ui.planWO.PlanFragment;
+import com.example.emaintenance.ui.planwo.PlanFragment;
 import com.example.emaintenance.ui.stats.StatsFragment;
 import com.example.emaintenance.ui.tickets.TicketFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -33,7 +34,7 @@ public class MainActivity extends AppCompatActivity {
 
         bottomNavigationView.setOnItemSelectedListener(new NavigationBarView.OnItemSelectedListener() {
             @Override
-            public boolean onNavigationItemSelected(MenuItem item) {
+            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
                 int itemId = item.getItemId();
                 if (itemId == R.id.home) {
                     getSupportFragmentManager().beginTransaction().replace(R.id.container, homeFragment).commit();
@@ -54,7 +55,9 @@ public class MainActivity extends AppCompatActivity {
                 return false;
             }
         });
-        getSupportActionBar().hide();
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
 
 
 

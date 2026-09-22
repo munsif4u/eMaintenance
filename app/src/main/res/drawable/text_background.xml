@@ -4,7 +4,7 @@
     <solid android:color="@color/backgroundCard"/> <!-- Background color -->
 
     <stroke
-        android:width="0.2dp"
+        android:width="2dp"
         android:color="@color/backgroundDivider" /> <!-- Border color and width -->
     <corners android:radius="8dp"/> <!-- Optional: rounded corners -->
 </shape>

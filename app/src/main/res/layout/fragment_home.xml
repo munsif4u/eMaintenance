@@ -13,7 +13,7 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/backgroundCard">
+        app:cardBackgroundColor="@color/backgroundMain">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -25,14 +25,13 @@
             >
 
             <!-- Site Location Card -->
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/searchCard"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
                 app:cardCornerRadius="12dp"
-                app:cardBackgroundColor="@color/backgroundCard"
                 android:clickable="true"
                 android:focusable="true"
                 >
@@ -44,7 +43,7 @@
                     android:orientation="horizontal"
                     android:elevation="8dp"
                     android:padding="8dp"
-                    android:background="@color/backgroundMain">
+                    android:background="@color/backgroundCard">
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:layout_width="20dp"
@@ -73,10 +72,10 @@
                         android:src="@drawable/expand_icon"
                         app:tint="@color/iconPrimary" />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- Filter Icon -->
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/filterCard"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
@@ -84,22 +83,22 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="0dp"
                 android:padding="8dp"
-                app:cardBackgroundColor="@color/backgroundMain"
+                app:cardBackgroundColor="@color/backgroundCard"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless">
 
                 <com.google.android.material.imageview.ShapeableImageView
                     android:id="@+id/filterIcon"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:src="@drawable/filter_icon"
                     app:tint="@color/iconPrimary" />
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- Notification Icon with Badge -->
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/notificationCard"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
@@ -107,19 +106,20 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="0dp"
                 android:padding="8dp"
-                app:cardBackgroundColor="@color/backgroundMain"
+                app:cardBackgroundColor="@color/backgroundCard"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless">
 
                 <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center">
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/notificationIcon"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         android:layout_gravity="center"
                         android:src="@drawable/notification_icon"
                         app:tint="@color/iconPrimary" />
@@ -127,18 +127,24 @@
                     <!-- Notification Badge -->
                     <com.google.android.material.textview.MaterialTextView
                         android:id="@+id/notificationBadge"
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:layout_gravity="top|end"
                         android:backgroundTint="@color/iconPrimary"
                         android:fontFamily="@font/roboto_condensed_medium"
+                        android:minWidth="18dp"
+                        android:minHeight="18dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="3dp"
                         android:text="3"
                         android:textColor="@color/iconPrimary"
                         android:textSize="@dimen/text_body_large"
                         android:textStyle="bold"
-                        android:visibility="visible" />
+                        android:visibility="visible"
+                        android:translationX="4dp"
+                        android:translationY="-4dp"/>
                 </FrameLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- Profile Section -->
             <androidx.cardview.widget.CardView

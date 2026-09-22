@@ -5,105 +5,172 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@color/backgroundCard">
+    android:layout_marginTop="32dp"
+    android:background="@drawable/home_wo_details_shap">
+
+    <!-- Drag Handle -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/rounded_shape"
+        android:backgroundTint="@color/backgroundDivider" />
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvFilterTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/roboto_condensed_medium"
+            android:text="Filters"
+            android:textColor="@color/textTitle"
+            android:textSize="@dimen/text_title_medium"
+            android:textStyle="bold" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvClearAll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/roboto_condensed_medium"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="0dp"
+            android:paddingBottom="8dp"
+            android:text="Clear all"
+            android:textColor="@color/colorPrimary"
+            android:textSize="@dimen/text_body_small" />
+
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:background="@color/backgroundDivider" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fillViewport="true"
-        android:background="@color/backgroundMain"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp">
 
-            <!-- Header -->
-            <TextView
-                android:id="@+id/tvFilterTitle"
+            <!-- ── Priority ── -->
+            <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="16dp"
-                android:text="Filters"
-                android:textColor="@android:color/black"
-                android:textSize="@dimen/text_title_large"
-                android:textStyle="bold" />
-
-            <!-- Priority Filter -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:text="Priority"
-                android:textSize="@dimen/text_title_medium"
+                android:paddingTop="20dp"
+                android:paddingBottom="12dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:letterSpacing="0.08"
+                android:text="PRIORITY"
+                android:textColor="@color/textHint"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <RadioGroup
                 android:id="@+id/rgPriority"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="8dp"
                 android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rbPriorityAll"
+                    style="@style/Widget.FilterSegment"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
                     android:layout_weight="1"
+                    android:layout_marginEnd="12dp"
                     android:checked="true"
                     android:text="All" />
 
                 <RadioButton
                     android:id="@+id/rbPriorityLow"
+                    style="@style/Widget.FilterSegment"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="12dp"
                     android:layout_weight="1"
                     android:text="Low" />
 
                 <RadioButton
                     android:id="@+id/rbPriorityMedium"
+                    style="@style/Widget.FilterSegment"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="12dp"
                     android:layout_weight="1"
                     android:text="Medium" />
 
                 <RadioButton
                     android:id="@+id/rbPriorityHigh"
+                    style="@style/Widget.FilterSegment"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
                     android:layout_weight="1"
                     android:text="High" />
 
             </RadioGroup>
 
-            <!-- Date Range Filter -->
-            <TextView
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/backgroundDivider" />
+
+            <!-- ── Date Range ── -->
+            <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="8dp"
-                android:text="Date Range"
-                android:textSize="@dimen/text_body_large"
+                android:paddingTop="20dp"
+                android:paddingBottom="12dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:letterSpacing="0.08"
+                android:text="DATE RANGE"
+                android:textColor="@color/textHint"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="8dp"
                 android:orientation="horizontal">
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
                     android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    app:boxCornerRadiusBottomEnd="8dp"
+                    app:boxCornerRadiusBottomStart="8dp"
+                    app:boxCornerRadiusTopEnd="8dp"
+                    app:boxCornerRadiusTopStart="8dp"
+                    app:boxStrokeColor="@color/colorPrimary"
                     app:endIconDrawable="@drawable/calendar_icon"
-                    app:endIconMode="custom">
+                    app:endIconMode="custom"
+                    app:endIconTint="@color/iconPrimary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etFromDate"
@@ -111,18 +178,27 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="false"
-                        android:hint="From Date"
-                        android:inputType="date" />
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:hint="From date"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="14sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    app:boxCornerRadiusBottomEnd="8dp"
+                    app:boxCornerRadiusBottomStart="8dp"
+                    app:boxCornerRadiusTopEnd="8dp"
+                    app:boxCornerRadiusTopStart="8dp"
+                    app:boxStrokeColor="@color/colorPrimary"
                     app:endIconDrawable="@drawable/calendar_icon"
-                    app:endIconMode="custom">
+                    app:endIconMode="custom"
+                    app:endIconTint="@color/iconPrimary">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etToDate"
@@ -130,20 +206,33 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="false"
-                        android:hint="To Date"
-                        android:inputType="date" />
+                        android:fontFamily="@font/roboto_condensed_medium"
+                        android:hint="To date"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="14sp" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
             </LinearLayout>
 
-            <!-- Status Filter -->
-            <TextView
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/backgroundDivider" />
+
+            <!-- ── Status ── -->
+            <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="8dp"
-                android:text="Status"
-                android:textSize="@dimen/text_body_large"
+                android:paddingTop="20dp"
+                android:paddingBottom="12dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:letterSpacing="0.08"
+                android:text="STATUS"
+                android:textColor="@color/textHint"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -153,37 +242,53 @@
 
                 <CheckBox
                     android:id="@+id/cbStatusOpen"
+                    style="@style/Widget.FilterCheckBox"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
+                    android:layout_marginEnd="12dp"
                     android:checked="true"
                     android:text="Open" />
 
                 <CheckBox
                     android:id="@+id/cbStatusInProgress"
+                    style="@style/Widget.FilterCheckBox"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
+                    android:layout_marginEnd="12dp"
                     android:checked="true"
-                    android:text="In Progress" />
+                    android:text="In progress" />
 
                 <CheckBox
                     android:id="@+id/cbStatusClosed"
+                    style="@style/Widget.FilterCheckBox"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
                     android:checked="true"
                     android:text="Closed" />
 
             </LinearLayout>
 
-            <!-- Categories Filter -->
-            <TextView
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/backgroundDivider" />
+
+            <!-- ── Category ── -->
+            <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="8dp"
-                android:text="Categories"
-                android:textSize="@dimen/text_body_large"
+                android:paddingTop="20dp"
+                android:paddingBottom="12dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:letterSpacing="0.08"
+                android:text="CATEGORY"
+                android:textColor="@color/textHint"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -193,118 +298,183 @@
 
                 <CheckBox
                     android:id="@+id/cbCategoryPlumbing"
+                    style="@style/Widget.FilterCheckBox"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
+                    android:layout_marginEnd="12dp"
                     android:text="Plumbing" />
 
                 <CheckBox
                     android:id="@+id/cbCategoryElectrical"
+                    style="@style/Widget.FilterCheckBox"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
+                    android:layout_marginEnd="12dp"
                     android:text="Electrical" />
 
                 <CheckBox
                     android:id="@+id/cbCategoryHVAC"
+                    style="@style/Widget.FilterCheckBox"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="44dp"
                     android:layout_weight="1"
                     android:text="HVAC" />
 
             </LinearLayout>
 
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/backgroundDivider" />
 
-
-
-            <!-- Floor Filter -->
-            <TextView
+            <!-- ── Floor ── -->
+            <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="8dp"
-                android:text="Floor"
-                android:textSize="@dimen/text_body_large"
+                android:paddingTop="20dp"
+                android:paddingBottom="12dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:letterSpacing="0.08"
+                android:text="FLOOR"
+                android:textColor="@color/textHint"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/cgFloor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="8dp"
+                app:chipSpacingVertical="6dp"
                 app:singleSelection="false">
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipFloor1"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:checkable="true"
-                    android:text="1st Floor"
-                    app:checkedIconVisible="true"/>
-                    <!--app:chipBackgroundColor="@color/chip_background_color"-->
+                    android:text="1st floor"
+                    android:textSize="13sp"
+                    app:checkedIconVisible="true" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipFloor2"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:checkable="true"
-                    android:text="2nd Floor"
-                    app:checkedIconVisible="true"/>
-                    <!--app:chipBackgroundColor="@color/chip_background_color" -->
+                    android:text="2nd floor"
+                    android:textSize="13sp"
+                    app:checkedIconVisible="true" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/chipFloor3"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:checkable="true"
-                    android:text="3rd Floor"
-                    app:checkedIconVisible="true"/>
-                    <!--app:chipBackgroundColor="@color/chip_background_color" -->
+                    android:text="3rd floor"
+                    android:textSize="13sp"
+                    app:checkedIconVisible="true" />
 
             </com.google.android.material.chip.ChipGroup>
 
-            <!-- Department Filter -->
-            <TextView
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_marginTop="20dp"
+                android:background="@color/backgroundDivider" />
+
+            <!-- ── Department ── -->
+            <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="8dp"
-                android:text="Department"
-                android:textSize="@dimen/text_body_large"
+                android:paddingTop="20dp"
+                android:paddingBottom="12dp"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:letterSpacing="0.08"
+                android:text="DEPARTMENT"
+                android:textColor="@color/textHint"
+                android:textSize="11sp"
                 android:textStyle="bold" />
 
-            <Spinner
-                android:id="@+id/spinnerDepartment"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp" />
-            <!--android:background="@drawable/spinner_background"-->
-            <!--android:entries="@array/department_array"-->
+                android:layout_marginBottom="4dp"
+                app:boxCornerRadiusBottomEnd="8dp"
+                app:boxCornerRadiusBottomStart="8dp"
+                app:boxCornerRadiusTopEnd="8dp"
+                app:boxCornerRadiusTopStart="8dp"
+                app:boxStrokeColor="@color/colorPrimary"
+                app:endIconMode="dropdown_menu"
+                app:endIconTint="@color/iconPrimary">
 
-            <!-- Action Buttons -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:paddingTop="24dp"
-                android:paddingBottom="16dp">
-
-                <Button
-                    android:id="@+id/btnClearFilters"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                    android:layout_width="0dp"
+                <AutoCompleteTextView
+                    android:id="@+id/spinnerDepartment"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:text="Clear All" />
+                    android:focusable="false"
+                    android:fontFamily="@font/roboto_condensed_medium"
+                    android:hint="All departments"
+                    android:inputType="none"
+                    android:textColor="@color/textPrimary"
+                    android:textSize="14sp" />
 
-                <Button
-                    android:id="@+id/btnApplyFilters"
-                    style="@style/Widget.MaterialComponents.Button"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:text="Apply Filters" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            </LinearLayout>
         </LinearLayout>
     </ScrollView>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:background="@color/backgroundDivider" />
+
+    <!-- ── Action Buttons ── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="28dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClearFilters"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="12dp"
+            android:fontFamily="@font/roboto_condensed_medium"
+            android:text="Reset"
+            android:textAllCaps="false"
+            android:textColor="@color/colorPrimary"
+            android:textSize="14sp"
+            app:cornerRadius="8dp"
+            app:strokeColor="@color/colorPrimary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnApplyFilters"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="2"
+            android:backgroundTint="@color/buttonPrimary"
+            android:fontFamily="@font/roboto_condensed_medium"
+            android:text="Apply filters"
+            android:textAllCaps="false"
+            android:textColor="@color/textOnPrimary"
+            android:textSize="14sp"
+            app:cornerRadius="8dp" />
+
+    </LinearLayout>
+
 </LinearLayout>

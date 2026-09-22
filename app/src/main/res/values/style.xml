@@ -29,6 +29,28 @@
     <dimen name="text_body_medium">14sp</dimen>
     <dimen name="text_body_small">12sp</dimen>
 
+    <!-- Segmented radio button for Priority filter -->
+    <style name="Widget.FilterSegment" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/bg_filter_segment</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/filter_segment_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/roboto_condensed_medium</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+    </style>
 
+    <!-- Filter checkbox for Status / Category -->
+    <style name="Widget.FilterCheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:button">@null</item>
+        <item name="android:background">@drawable/bg_filter_segment</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/filter_segment_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/roboto_condensed_medium</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+    </style>
 
 </resources>
