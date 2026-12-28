@@ -9,39 +9,17 @@
     tools:context=".ui.operations.workorders.mywos.MyWorkOrdersFragment">
 
     <!-- Toolbar -->
-    <LinearLayout
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:background="@color/backgroundMain"
-            android:orientation="horizontal"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginTop="16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:id="@+id/btn_back"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginEnd="16dp"
-                android:src="@drawable/back_arrow"
-                app:tint="@color/iconPrimary" />
-
-            <com.google.android.material.textview.MaterialTextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:fontFamily="@font/roboto_condensed_medium"
-                android:text="My Work Orders"
-                android:textColor="@color/textTitle"
-                android:textSize="@dimen/text_title_large"
-                android:textStyle="bold" />
-
-
-        </LinearLayout>
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/back_arrow"
+        app:navigationIconTint="@color/colorPrimary"
+        app:title="My Work Order"
+        app:titleTextColor="@color/colorPrimary" />
 
     <!-- Stats Summary Card -->
     <com.google.android.material.card.MaterialCardView

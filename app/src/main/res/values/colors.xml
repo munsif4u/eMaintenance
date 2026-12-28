@@ -10,9 +10,35 @@
     <color name="colorSecondaryLight">#CFD8DC</color>
 
     <!-- ===== Accent Colors ===== -->
-    <color name="colorAccent">#FB8C00</color>         <!-- Orange -->
+    <color name="colorAccentOrange">#FB8C00</color>         <!-- Orange -->
     <color name="colorAccentGreen">#2E7D32</color>    <!-- Success -->
     <color name="colorAccentRed">#D32F2F</color>      <!-- Critical -->
+
+    <!-- ===== Asset Health (fills: bars, dots, rings) ===== -->
+    <color name="asset_health_excellent">#2E7D32</color>
+    <color name="asset_health_good">#66BB6A</color>
+    <color name="asset_health_fair">#F9A825</color>
+    <color name="asset_health_poor">#EF6C00</color>
+    <color name="asset_health_critical">#D32F2F</color>
+    <color name="asset_health_failed">#B71C1C</color>
+
+    <!-- ===== Section Colors (card icons) ===== -->
+    <color name="sectionWorkOrder">#004AC6</color>
+    <color name="sectionWorkOrderLight">#E2EAF9</color>
+    <color name="sectionSite">#00695C</color>
+    <color name="sectionSiteLight">#E0F2F1</color>
+    <color name="sectionAsset">#6A1B9A</color>
+    <color name="sectionAssetLight">#F3E5F5</color>
+
+    <!-- ===== Badge Colors ===== -->
+    <color name="badgePendingText">#A84300</color>
+    <color name="badgePendingBg">#FFF3E0</color>
+    <color name="badgeOverdueText">#B71C1C</color>
+    <color name="badgeOverdueBg">#FFEBEE</color>
+    <color name="badgeHealthyText">#1B5E20</color>
+    <color name="badgeHealthyBg">#E8F5E9</color>
+    <color name="badgeCountText">#546E7A</color>
+    <color name="badgeCountBg">#ECEFF1</color>
 
     <!-- ===== Background Colors ===== -->
     <color name="backgroundMain">#DDE3E9</color>

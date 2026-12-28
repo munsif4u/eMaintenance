@@ -7,10 +7,13 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.emaintenance.databinding.ActivitySignUpBinding;
 import com.example.emaintenance.databinding.MyWorkOrderFragmentBinding;
+import com.example.emaintenance.ui.auth.SignUpViewModel;
 
 public class MyWorkOrdersFragment extends Fragment {
 
@@ -18,32 +21,14 @@ public class MyWorkOrdersFragment extends Fragment {
     private MyWorkOrderFragmentBinding binding;
 
     @Override
-    public View onCreateView(
-            @NonNull LayoutInflater inflater,
-            ViewGroup container,
-            Bundle savedInstanceState) {
-
-        binding = MyWorkOrderFragmentBinding.inflate(
-                inflater,
-                container,
-                false
-        );
-
-        return binding.getRoot();
+    public View onCreateView(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        binding = MyWorkOrderFragmentBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        viewModel = new ViewModelProvider(this).get(MyWOsViewModel.class);
     }
-    @Override
-    public void onViewCreated(
-            @NonNull View view,
-            @Nullable Bundle savedInstanceState) {
 
-        super.onViewCreated(view, savedInstanceState);
+    private void setContentView(ConstraintLayout root) {
+    }
 
-        viewModel = new ViewModelProvider(this)
-                .get(MyWOsViewModel.class);
-    }
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        binding = null;
-    }
 }

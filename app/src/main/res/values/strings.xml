@@ -80,28 +80,7 @@
         fames ac ante ipsum primis in faucibus. Curabitur et eros porttitor, ultricies urna vitae,
         molestie nibh. Phasellus at commodo eros, non aliquet metus. Sed maximus nisl nec dolor
         bibendum, vel congue leo egestas.\n\n
-        Sed interdum tortor nibh, in sagittis risus mollis quis. Curabitur mi odio, condimentum sit
-        amet auctor at, mollis non turpis. Nullam pretium libero vestibulum, finibus orci vel,
-        molestie quam. Fusce blandit tincidunt nulla, quis sollicitudin libero facilisis et. Integer
-        interdum nunc ligula, et fermentum metus hendrerit id. Vestibulum lectus felis, dictum at
-        lacinia sit amet, tristique id quam. Cras eu consequat dui. Suspendisse sodales nunc ligula,
-        in lobortis sem porta sed. Integer id ultrices magna, in luctus elit. Sed a pellentesque
-        est.\n\n
-        Aenean nunc velit, lacinia sed dolor sed, ultrices viverra nulla. Etiam a venenatis nibh.
-        Morbi laoreet, tortor sed facilisis varius, nibh orci rhoncus nulla, id elementum leo dui
-        non lorem. Nam mollis ipsum quis auctor varius. Quisque elementum eu libero sed commodo. In
-        eros nisl, imperdiet vel imperdiet et, scelerisque a mauris. Pellentesque varius ex nunc,
-        quis imperdiet eros placerat ac. Duis finibus orci et est auctor tincidunt. Sed non viverra
-        ipsum. Nunc quis augue egestas, cursus lorem at, molestie sem. Morbi a consectetur ipsum, a
-        placerat diam. Etiam vulputate dignissim convallis. Integer faucibus mauris sit amet finibus
-        convallis.\n\n
-        Phasellus in aliquet mi. Pellentesque habitant morbi tristique senectus et netus et
-        malesuada fames ac turpis egestas. In volutpat arcu ut felis sagittis, in finibus massa
-        gravida. Pellentesque id tellus orci. Integer dictum, lorem sed efficitur ullamcorper,
-        libero justo consectetur ipsum, in mollis nisl ex sed nisl. Donec maximus ullamcorper
-        sodales. Praesent bibendum rhoncus tellus nec feugiat. In a ornare nulla. Donec rhoncus
-        libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
-        vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
+
     </string>
     <string name="remember_me">Remember me</string>
     <string name="don_t_have_an_account">Don\'t have an account?</string>
@@ -112,4 +91,53 @@
     <string name="enter_your_details_to_continue">Enter your details to continue.</string>
     <string name="requested_by">Munsif Khan</string>
     <string name="backarrow">backarrow</string>
+
+    <string name="schedule_details">Schedule Details</string>
+    <string name="select_day_of_week">Select Day of Week</string>
+    <string name="fixed_day_each_month">Fixed day each month</string>
+    <string name="specific_week_and_day">Specific week and day</string>
+    <string name="select_month_and_day">Select Month and Day</string>
+    <string name="maintenance_time">Maintenance Time</string>
+    <string name="confirm_schedule">Confirm Schedule</string>
+    <string name="select_schedule_pattern">Select Schedule Pattern</string>
+    <string name="starting_month">Starting Month</string>
+    <string name="day_of_month">Day of Month</string>
+    <string name="month">Month</string>
+    <string name="start_date">Start Date</string>
+
+    <string name="err_name_required">Full name is required</string>
+    <string name="err_name_short">Name must be at least 3 characters</string>
+    <string name="err_email_required">Email is required</string>
+    <string name="err_email_invalid">Enter a valid email address</string>
+    <string name="err_phone_required">Phone number is required</string>
+    <string name="err_phone_invalid">Enter a valid phone number (10 to 13 digits)</string>
+    <string name="err_password_required">Password is required</string>
+    <string name="err_password_short">Password must be at least 6 characters</string>
+    <string name="err_confirm_required">Confirm your password</string>
+    <string name="err_password_mismatch">Passwords do not match</string>
+    <string name="err_terms_required">Accept the Terms &amp; Conditions to continue</string>
+
+    <string name="auth_invalid_credentials">Wrong email or password</string>
+    <string name="auth_email_in_use">This email is already registered</string>
+    <string name="auth_weak_password">Choose a stronger password</string>
+    <string name="auth_network">No connection. Check your internet and try again</string>
+    <string name="auth_too_many_requests">Too many attempts. Try again later</string>
+    <string name="auth_unknown">Something went wrong. Try again</string>
+    <string name="auth_reset_sent">If an account exists for this email, you\'ll get a reset link</string>
+
+
+        <string name="site_setup_title">Set up your site</string>
+        <string name="site_setup_subtitle">Join your team\'s site or create a new one.</string>
+        <string name="site_join">Join site</string>
+        <string name="site_create">Create site</string>
+        <string name="site_code">Site code</string>
+        <string name="site_code_helper">Ask your site admin for this code</string>
+        <string name="site_name">Site name</string>
+        <string name="site_address">Site address</string>
+        <string name="site_sign_out">Sign out</string>
+        <string name="err_site_code">Enter the 6-character site code</string>
+        <string name="err_site_name">Site name must be at least 3 characters</string>
+        <string name="err_site_address">Site address is required</string>
+        <string name="site_not_connected">Site saving isn\'t connected yet</string>
+
 </resources>

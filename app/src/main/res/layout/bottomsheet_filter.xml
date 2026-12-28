@@ -6,6 +6,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:layout_marginTop="32dp"
+    android:backgroundTint="@color/backgroundMain"
     android:background="@drawable/home_wo_details_shap">
 
     <!-- Drag Handle -->
@@ -410,6 +411,7 @@
                 app:boxCornerRadiusBottomStart="8dp"
                 app:boxCornerRadiusTopEnd="8dp"
                 app:boxCornerRadiusTopStart="8dp"
+                android:background="@color/backgroundCard"
                 app:boxStrokeColor="@color/colorPrimary"
                 app:endIconMode="dropdown_menu"
                 app:endIconTint="@color/iconPrimary">
@@ -423,6 +425,7 @@
                     android:hint="All departments"
                     android:inputType="none"
                     android:textColor="@color/textPrimary"
+                    android:background="@color/backgroundCard"
                     android:textSize="14sp" />
 
             </com.google.android.material.textfield.TextInputLayout>

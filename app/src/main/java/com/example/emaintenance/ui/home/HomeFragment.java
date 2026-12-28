@@ -12,7 +12,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 
 import com.example.emaintenance.ui.home.adapter.HomeAdapter;
-import com.example.emaintenance.utils.FilterBottomSheet;
+import com.example.emaintenance.ui.common.FilterBottomSheet;
 import com.example.emaintenance.R;
 
 import java.util.ArrayList;
@@ -75,6 +75,7 @@ public class HomeFragment extends Fragment {
             FilterBottomSheet bottomSheet = new FilterBottomSheet();
             bottomSheet.show(getParentFragmentManager(), "FilterBottomSheet");
         });
+
 
         return view;
     }

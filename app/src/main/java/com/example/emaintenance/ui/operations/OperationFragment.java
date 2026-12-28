@@ -69,14 +69,14 @@ public class OperationFragment extends Fragment {
             binding.JoinTeam.setOnClickListener(v ->
                     openFragment(new activityCreateNewSite()));
             //My Team
-            binding.cardMyTeam.setOnClickListener(v ->
+            binding.cardMySite.setOnClickListener(v ->
                     openFragment(new MyTeamFragment()));
             //Team Member
-            binding.cardTeamMember.setOnClickListener(v ->
+            binding.cardSiteStaff.setOnClickListener(v ->
                     openFragment(new TeamMemberFragment()));
 
             //Creat Team
-            binding.cardCreatteam.setOnClickListener(v ->
+            binding.cardCreateSite.setOnClickListener(v ->
                     openFragment(new activityCreateNewSite()));
 
         }

@@ -136,12 +136,12 @@
 
                     <!-- Asset Type -->
                     <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilAssetType"
+                        android:id="@+id/tilAssetTechnicalCategory"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="16dp"
-                        android:hint="Asset Type"
+                        android:hint="Asset Technical Category"
                         app:startIconTint="@color/iconPrimary"
                         app:boxStrokeColor="@color/colorSecondaryLight"
                         app:hintTextColor="@color/textSecondary"
@@ -151,7 +151,7 @@
                         app:boxCornerRadiusBottomEnd="12dp">
 
                         <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etAssetType"
+                            android:id="@+id/etAssetTechnicalCategory"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/roboto_condensed_medium"
@@ -161,7 +161,7 @@
                             android:focusable="false"
                             android:clickable="false"
                             android:cursorVisible="false"
-                            android:text="Asset Type" />
+                            android:text="Asset Technical Category" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -464,7 +464,6 @@
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="16dp"
                         android:hint="Asset Warranty Expiry"
                         app:startIconTint="@color/iconPrimary"
                         app:boxStrokeColor="@color/colorSecondaryLight"
@@ -529,12 +528,12 @@
 
                     <!-- Asset ID -->
                     <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilSite"
+                        android:id="@+id/tilSiteId"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="16dp"
-                        android:hint="Site (Plant Location)"
+                        android:hint="Site ID"
                         app:startIconTint="@color/iconPrimary"
                         app:boxStrokeColor="@color/colorSecondaryLight"
                         app:hintTextColor="@color/textSecondary"
@@ -545,7 +544,7 @@
                         app:boxCornerRadiusBottomEnd="12dp">
 
                         <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etSite"
+                            android:id="@+id/etSiteId"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/roboto_condensed_medium"
@@ -555,7 +554,7 @@
                             android:focusable="false"
                             android:clickable="false"
                             android:cursorVisible="false"
-                            android:text="Site Location" />
+                            android:text="Site ID" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -564,12 +563,12 @@
 
                     <!-- Asset Description -->
                     <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/tilBuildingName"
+                        android:id="@+id/tilSiteName"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="16dp"
-                        android:hint="Building"
+                        android:hint="Site Name"
                         app:startIconTint="@color/iconPrimary"
                         app:boxStrokeColor="@color/colorSecondaryLight"
                         app:hintTextColor="@color/textSecondary"
@@ -579,7 +578,7 @@
                         app:boxCornerRadiusBottomEnd="12dp">
 
                         <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etAssetBuildingName"
+                            android:id="@+id/etSiteName"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/roboto_condensed_medium"
@@ -589,7 +588,7 @@
                             android:focusable="false"
                             android:clickable="false"
                             android:cursorVisible="false"
-                            android:text="Building Name" />
+                            android:text="Site Name" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
@@ -634,9 +633,7 @@
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="16dp"
-                        android:hint="Department"
-                        app:startIconTint="@color/iconPrimary"
+                        android:hint="Department /Area"
                         app:boxStrokeColor="@color/colorSecondaryLight"
                         app:hintTextColor="@color/textSecondary"
                         app:boxCornerRadiusTopStart="12dp"
@@ -655,13 +652,13 @@
                             android:focusable="false"
                             android:clickable="false"
                             android:cursorVisible="false"
-                            android:text="Department" />
+                            android:text="Department /Area" />
 
                     </com.google.android.material.textfield.TextInputLayout>
 
 
 
-                    <!-- Asset Health -->
+                   <!--  Asset Health
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilRoomSpace"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -694,7 +691,7 @@
 
 
 
-                    <!-- Comments -->
+                    &lt;!&ndash; Comments &ndash;&gt;
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilLineNumber"
                         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
@@ -723,7 +720,7 @@
                             android:cursorVisible="false"
                             android:text="Line Number" />
 
-                    </com.google.android.material.textfield.TextInputLayout>
+                    </com.google.android.material.textfield.TextInputLayout>-->
 
 
                 </LinearLayout>
@@ -870,17 +867,25 @@
 
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveAsset"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="56dp"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginBottom="16dp"
-                android:text="Add Asset"
-                android:elevation="4dp"
-                android:clickable="true"
-                android:focusable="true">
+                android:backgroundTint="@color/colorPrimary"
+                android:fontFamily="@font/roboto_condensed_medium"
+                android:paddingVertical="12dp"
+                android:text="Save &amp; Add Next Asset"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                app:cornerRadius="32dp"
+                app:icon="@drawable/ic_arrow_forward"
+                app:iconGravity="textEnd"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
 
-            </com.google.android.material.button.MaterialButton>
-            // Add Asset Button
+
             <!--<androidx.cardview.widget.CardView
                 android:id="@+id/addAssetButton"
                 android:layout_width="match_parent"

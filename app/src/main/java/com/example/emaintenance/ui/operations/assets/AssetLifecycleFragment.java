@@ -19,6 +19,6 @@ public class AssetLifecycleFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_asset_lifecycle, container, false);
+        return inflater.inflate(R.layout.fragment_asset_health, container, false);
     }
 }

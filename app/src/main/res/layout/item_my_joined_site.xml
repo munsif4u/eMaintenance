@@ -31,7 +31,7 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/tvTeamName"
+                android:id="@+id/tvSiteName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textStyle="bold"
@@ -40,23 +40,39 @@
                 tools:text="Summit Tower" />
 
             <TextView
-                android:id="@+id/tvTeamRole"
+                android:id="@+id/tvSiteLocation"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="13sp"
-                android:drawableStart=""
                 android:textColor="@color/textTitle"
                 android:layout_marginTop="2dp"
-                tools:text="Technician" />
+                tools:text="Clifton, Karachi, Sindh" />
         </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/tvMemberCount"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:textColor="@color/textTitle"
+            tools:text="189" />
+        <TextView
+            android:id="@+id/tvMember"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="13sp"
+            android:gravity="center"
             android:textColor="@color/textTitle"
-            tools:text="8 members" />
+            tools:text="Members" />
+
+    </LinearLayout>
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

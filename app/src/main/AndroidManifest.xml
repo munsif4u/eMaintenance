@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET"></uses-permission>
+
     <application
         android:name="com.example.eMaintenance"
         android:allowBackup="true"
@@ -14,31 +16,17 @@
         android:theme="@style/Theme.EMaintenance"
         tools:targetApi="31">
         <activity
-            android:name=".ui.auth.ActivitySignIn"
+            android:name=".ui.auth.SignUpActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity2"
-            android:exported="false"
-            android:theme="@style/Theme.EMaintenance" />
-        <activity
-            android:name=".ui.login.LoginActivity"
-            android:exported="false"
-            android:label="@string/title_activity_login" />
-        <activity
-            android:name=".ui.auth.SignUp"
-            android:exported="false" />
-        <activity
-            android:name=".ui.operations.AddAssetActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.operations.RolePermissionsActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.operations.JoiningTeamActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.operations.PendingApprovalsActivity"
-            android:exported="false" />
+            android:name=".ui.auth.SignInActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".ui.planwo.assetDetailsActivity"
             android:exported="false" />
@@ -47,13 +35,11 @@
             android:exported="false" />
         <activity
             android:name=".MainActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="false" />
+        <activity
+            android:name=".SiteSetupActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
