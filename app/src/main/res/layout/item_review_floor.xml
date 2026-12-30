@@ -1,0 +1,42 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="12dp"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvReviewFloor"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/roboto_condensed_medium"
+            android:textColor="@color/textTitle"
+            android:textSize="16sp" />
+
+        <ImageButton
+            android:id="@+id/btnEditFloor"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/edit_floor"
+            android:src="@drawable/ic_edit_pencil"
+            app:tint="@color/iconPrimary" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvReviewAreas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:fontFamily="@font/roboto_condensed_medium"
+        android:lineSpacingExtra="4dp"
+        android:textColor="@color/textSecondary"
+        android:textSize="14sp" />
+</LinearLayout>

@@ -1,55 +1,24 @@
 package com.example.emaintenance.data.model;
 
-import androidx.annotation.NonNull;
+import java.util.List;
 
 public class Site {
-    private String id;
-    private String name;
-    private String location;
+    private String id, name, address, state, ownerId;
+    private List<Floor> floors;
+    private List<String> categories;
 
-
-    public Site() {
+    public Site() {} // Firestore
+    public Site(String id, String name, String address, String state,
+                List<Floor> floors, List<String> categories) {
+        this.id = id; this.name = name; this.address = address; this.state = state;
+        this.floors = floors; this.categories = categories;
     }
-    public Site(String id, String name, String location) {
-        this.id = id;
-        this.name = name;
-        this.location = location;
-
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getLocation() {
-        return location;
-    }
-
-    public void setLocation(String location) {
-        this.location = location;
-    }
-
-
-
-    @NonNull
-    @Override
-    public String toString() {
-        return "Site{" +
-                "id='" + id + '\'' +
-                ", siteName='" + name + '\'' +
-                ", siteLocation='" + location + '\'' +
-                '}';
-    }
+    public String getId() { return id; }
+    public String getName() { return name; }
+    public String getAddress() { return address; }
+    public String getState() { return state; }
+    public String getOwnerId() { return ownerId; }
+    public void setOwnerId(String ownerId) { this.ownerId = ownerId; }
+    public List<Floor> getFloors() { return floors; }
+    public List<String> getCategories() { return categories; }
 }

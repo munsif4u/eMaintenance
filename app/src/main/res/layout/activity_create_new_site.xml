@@ -8,7 +8,7 @@
     android:layout_height="match_parent"
     android:background="@color/backgroundMain"
     android:orientation="vertical"
-    tools:context=".ui.operations.site.activityCreateNewSite">
+    tools:context=".ui.operations.site.createnewsite.activityCreateNewSite">
 
 
     <com.google.android.material.appbar.MaterialToolbar

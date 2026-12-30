@@ -126,18 +126,50 @@
     <string name="auth_reset_sent">If an account exists for this email, you\'ll get a reset link</string>
 
 
-        <string name="site_setup_title">Set up your site</string>
-        <string name="site_setup_subtitle">Join your team\'s site or create a new one.</string>
-        <string name="site_join">Join site</string>
-        <string name="site_create">Create site</string>
-        <string name="site_code">Site code</string>
-        <string name="site_code_helper">Ask your site admin for this code</string>
-        <string name="site_name">Site name</string>
-        <string name="site_address">Site address</string>
-        <string name="site_sign_out">Sign out</string>
-        <string name="err_site_code">Enter the 6-character site code</string>
-        <string name="err_site_name">Site name must be at least 3 characters</string>
-        <string name="err_site_address">Site address is required</string>
-        <string name="site_not_connected">Site saving isn\'t connected yet</string>
+    <string name="site_setup_title">Set up your site</string>
+    <string name="site_setup_subtitle">Join your team\'s site or create a new one.</string>
+    <string name="site_join">Join site</string>
+    <string name="site_create">Create site</string>
+    <string name="site_code">Site code</string>
+    <string name="site_code_helper">Ask your site admin for this code</string>
+    <string name="site_name">Site name</string>
+    <string name="site_address">Site address</string>
+    <string name="site_sign_out">Sign out</string>
+    <string name="err_site_code">Enter the 6-character site code</string>
+    <string name="err_site_name">Site name must be at least 3 characters</string>
+    <string name="err_site_address">Site address is required</string>
+    <string name="site_not_connected">Site saving isn\'t connected yet</string>
+
+    <string name="step_count">Step %1$d of 3</string>
+    <string name="step_info">Basic Info</string>
+    <string name="step_floors">Floor Mapping</string>
+    <string name="step_staff">Technical Staff</string>
+    <string name="floor_saved">Floor saved</string>
+    <string name="err_site_fields">Enter the site name, address and state</string>
+    <string name="err_floor_name">Enter a floor name</string>
+    <string name="err_floor_areas">Add at least one area to this floor</string>
+    <string name="err_floor_duplicate">You already saved a floor with this name</string>
+    <string name="err_no_floor">Add at least one floor</string>
+    <string name="err_no_category">Add at least one technical category</string>
+    <string name="err_duplicate_item">Already added</string>
+    <string name="err_site_save">Could not save the site. Try again</string>
+    <string name="review_title">Review</string>
+    <string name="edit_floor">Edit floor</string>
+    <string name="update_floor">Update Floor</string>
+    <string name="save_next_floor">Save &amp; Add Next Floor</string>
+    <string name="err_finish_current">Save or clear the current floor first</string>
+    <string name="add">Add</string>
+    <string name="update">Update</string>
+    <string name="review_categories">Review: Technical Categories</string>
+    <string name="edit_category">Edit category</string>
+    <string name="remove_category">Remove category</string>
+    <string name="err_category_name">Enter a category name</string>
+    <string name="err_finish_entry">Save or clear the current entry first</string>
+
+    <string name="site_details">Site Details</string>
+    <string name="site_info">Site Information</string>
+    <string name="site_floors">Floors and Areas</string>
+    <string name="site_categories">Technical Categories</string>
+    <string name="finish">Finish</string>
 
 </resources>

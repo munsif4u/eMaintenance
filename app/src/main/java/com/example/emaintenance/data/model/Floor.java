@@ -1,59 +1,17 @@
 package com.example.emaintenance.data.model;
 
-import androidx.annotation.NonNull;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Floor {
+    private String name;
+    private List<String> areas = new ArrayList<>();
 
-        private String id;
-        private String siteId;
-        private String floorName;
-        private int floorNumber;
-
-        public Floor() {
-        }
-
-        public Floor(String id, String siteId, int floorNumber, String floorName) {
-            this.id = id;
-            this.siteId = siteId;
-            this.floorNumber = floorNumber;
-            this.floorName = floorName;
-        }
-
-        public String getId() {
-            return id;
-        }
-        public void setId(String id) {
-            this.id = id;
-        }
-        public String getSiteId() {
-            return siteId;
-        }
-        public void setSiteId(String siteId) {
-            this.siteId = siteId;
-        }
-        public int getFloorNumber() {
-            return floorNumber;
-        }
-        public void setFloorNumber(int floorNumber) {
-            this.floorNumber = floorNumber;
-        }
-        public String getFloorName() {
-            return floorName;
-        }
-        public void setFloorName(String floorName) {
-            this.floorName = floorName;
-        }
-
-
-        @NonNull
-        @Override
-        public String toString() {
-            return "Floor{" +
-                    "id='" + id + '\'' +
-                    ", siteId='" + siteId + '\'' +
-                    ", floorNumber=" + floorNumber +
-                    ", floorName='" + floorName + '\'' +
-                    '}';
-
-        }
+    public Floor() {} // Firestore
+    public Floor(String name, List<String> areas) {
+        this.name = name;
+        this.areas = new ArrayList<>(areas);
+    }
+    public String getName() { return name; }
+    public List<String> getAreas() { return areas; }
 }

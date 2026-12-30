@@ -5,14 +5,15 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import android.content.Intent;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import com.example.emaintenance.R;
 import com.example.emaintenance.databinding.FragmentOperationBinding;
-import com.example.emaintenance.ui.operations.site.activityCreateNewSite;
 import com.example.emaintenance.ui.operations.site.MyTeamFragment;
 import com.example.emaintenance.ui.operations.site.TeamMemberFragment;
+import com.example.emaintenance.ui.operations.site.createnewsite.activityCreateNewSite;
 import com.example.emaintenance.ui.operations.workorders.AssignedWorkOrdersFragment;
 import com.example.emaintenance.ui.operations.workorders.MyWOHistoryFragment;
 import com.example.emaintenance.ui.operations.workorders.WorkOrderApprovalFragment;
@@ -63,11 +64,9 @@ public class OperationFragment extends Fragment {
             binding.myWOsHistory.setOnClickListener(v ->
                     openFragment(new MyWOHistoryFragment()));
 
-
-
             //Join Team
-            binding.JoinTeam.setOnClickListener(v ->
-                    openFragment(new activityCreateNewSite()));
+            /*binding.JoinTeam.setOnClickListener(v ->
+                    openFragment(new activityCreateNewSite()));*/
             //My Team
             binding.cardMySite.setOnClickListener(v ->
                     openFragment(new MyTeamFragment()));
@@ -76,8 +75,10 @@ public class OperationFragment extends Fragment {
                     openFragment(new TeamMemberFragment()));
 
             //Creat Team
-            binding.cardCreateSite.setOnClickListener(v ->
-                    openFragment(new activityCreateNewSite()));
+            binding.cardCreateSite.setOnClickListener(v -> {
+                Intent intent = new Intent(requireContext(), activityCreateNewSite.class);
+                startActivity(intent);
+            });
 
         }
 
